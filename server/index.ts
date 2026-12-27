@@ -5,7 +5,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { BLOG_CATALOG, ROUTES_CATALOG, VEHICLE_SPEC } from "./domain/catalog.ts";
 import { parseInquiryPayload } from "./schemas/inquiry.schema.ts";
-import { computeDeparturePlan, formatDispatchTicketSk } from "./services/dispatch.service.ts";
+import {
+  computeDeparturePlan,
+  computeWeddingShuttlePlan,
+  formatDispatchTicketSk,
+} from "./services/dispatch.service.ts";
 import { logStructured } from "./services/logger.ts";
 import { appendInquiryRecord } from "./store/inquiry.store.ts";
 
@@ -126,6 +130,22 @@ export function createEnterpriseServer(): http.Server {
           targetTimeHHMM,
           checkInBufferMinutes: Number.isFinite(checkInBufferMinutes) ? checkInBufferMinutes : 120,
           customDistanceKm: Number.isFinite(customKm) ? customKm : 175,
+        });
+        sendJson(res, 200, plan);
+        return;
+      }
+
+      if (method === "GET" && url.pathname === "/api/wedding-plan") {
+        const guests = Number(url.searchParams.get("guests") ?? "24");
+        const km = Number(url.searchParams.get("km") ?? "18");
+        const start = url.searchParams.get("start") ?? "22:30";
+        const ceremonyParam = url.searchParams.get("ceremony");
+        const includeCeremonyTransfer = ceremonyParam !== "0" && ceremonyParam !== "false";
+        const plan = computeWeddingShuttlePlan({
+          guestCount: Number.isFinite(guests) ? guests : 24,
+          loopRadiusKm: Number.isFinite(km) ? km : 18,
+          includeCeremonyTransfer,
+          shuttleStartHHMM: start,
         });
         sendJson(res, 200, plan);
         return;

@@ -1,3 +1,13 @@
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+RUN BUILD_OUT=dist node scripts/build.mjs
+
 FROM node:22-alpine AS runtime
 
 WORKDIR /app
@@ -7,9 +17,7 @@ ENV PORT=3000
 
 COPY package.json tsconfig.json ./
 COPY server ./server
-COPY index.html styles.css app.js favicon.svg manifest.webmanifest robots.txt sitemap.xml ./
-COPY assets ./assets
-COPY blog ./blog
+COPY --from=builder /app/dist/. ./
 
 RUN mkdir -p /app/data && chown -R node:node /app
 USER node

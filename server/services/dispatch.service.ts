@@ -67,6 +67,92 @@ export function computeDeparturePlan(params: {
   };
 }
 
+export interface WeddingWaveItem {
+  readonly waveNumber: number;
+  readonly departureHHMM: string;
+  readonly passengersInWave: number;
+  readonly phaseLabelSk: string;
+  readonly phaseLabelEn: string;
+}
+
+export interface WeddingShuttlePlan {
+  readonly guestCount: number;
+  readonly loopRadiusKm: number;
+  readonly includeCeremonyTransfer: boolean;
+  readonly shuttleStartHHMM: string;
+  readonly vehicleCapacity: 8;
+  readonly totalWaves: number;
+  readonly cycleMinutesPerWave: number;
+  readonly estimatedFinishHHMM: string;
+  readonly recommendedStandbyHours: number;
+  readonly waves: readonly WeddingWaveItem[];
+  readonly pricingLabel: "Dohodou";
+}
+
+export function computeWeddingShuttlePlan(params: {
+  readonly guestCount: number;
+  readonly loopRadiusKm: number;
+  readonly includeCeremonyTransfer: boolean;
+  readonly shuttleStartHHMM: string;
+}): WeddingShuttlePlan {
+  const guestCount = Math.max(1, Math.min(80, Math.round(params.guestCount)));
+  const loopRadiusKm = Math.max(5, Math.min(80, Math.round(params.loopRadiusKm)));
+  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(params.shuttleStartHHMM.trim());
+  const startH = match ? Number(match[1]) : 22;
+  const startM = match ? Number(match[2]) : 30;
+  const normalizedStart = `${String(startH).padStart(2, "0")}:${String(startM).padStart(2, "0")}`;
+  const startTotalMinutes = startH * 60 + startM;
+
+  const totalWaves = Math.ceil(guestCount / 8);
+  const rawCycle = Math.max(25, Math.round(((loopRadiusKm * 2) / 52) * 60) + 12);
+  const cycleMinutesPerWave = Math.ceil(rawCycle / 5) * 5;
+
+  const waves: WeddingWaveItem[] = [];
+  let remaining = guestCount;
+  for (let i = 0; i < totalWaves; i++) {
+    const passengersInWave = Math.min(8, remaining);
+    remaining -= passengersInWave;
+    const departure = formatHHMM(startTotalMinutes + i * cycleMinutesPerWave);
+    let phaseLabelSk = "Nočný rozvoz hostí";
+    let phaseLabelEn = "Night guest shuttle";
+    if (i === 0) {
+      phaseLabelSk = "1. vlna — rodiny s deťmi a starší hostia";
+      phaseLabelEn = "Wave 1 — families & senior guests";
+    } else if (i === totalWaves - 1 && totalWaves > 1) {
+      phaseLabelSk = "Záverečný rozvoz z oslavy";
+      phaseLabelEn = "Final celebration shuttle";
+    }
+    waves.push({
+      waveNumber: i + 1,
+      departureHHMM: departure.hhmm,
+      passengersInWave,
+      phaseLabelSk,
+      phaseLabelEn,
+    });
+  }
+
+  const totalMinutes = totalWaves * cycleMinutesPerWave;
+  const finish = formatHHMM(startTotalMinutes + totalMinutes);
+  const recommendedStandbyHours = Math.max(
+    2,
+    Math.ceil(totalMinutes / 60) + (params.includeCeremonyTransfer ? 2 : 0)
+  );
+
+  return {
+    guestCount,
+    loopRadiusKm,
+    includeCeremonyTransfer: params.includeCeremonyTransfer,
+    shuttleStartHHMM: normalizedStart,
+    vehicleCapacity: 8,
+    totalWaves,
+    cycleMinutesPerWave,
+    estimatedFinishHHMM: finish.hhmm,
+    recommendedStandbyHours,
+    waves,
+    pricingLabel: "Dohodou",
+  };
+}
+
 export function describeServiceSk(service: ServiceDetails): string {
   switch (service.kind) {
     case "airport": {
