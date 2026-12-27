@@ -48,6 +48,10 @@ const icon = (i) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none"
 
 function layout({ depth, title, description, canonical, body, jsonld = [], image = 'hero', article = false, active = '' }) {
   const root = '../'.repeat(depth);
+  const phoneLink = /^\d{7,15}$/.test(SITE.phoneRaw) && !/0{6,}/.test(SITE.phoneRaw)
+    ? `<a href="tel:+${esc(SITE.phoneRaw)}" class="mono-link">${esc(SITE.phoneDisplay)}</a>` : '';
+  const emailLink = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(SITE.email) && SITE.email.toLowerCase() !== 'info@prepravakezmarok.sk'
+    ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : '';
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n  ');
   const svc = SERVICES.map((s) => `<a href="${root}sluzby/${s.slug}/">${esc(s.navLabel)}</a>`).join('');
   const navA = (k, href, label) => `<a href="${root}${href}"${active === k ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
@@ -85,9 +89,7 @@ function layout({ depth, title, description, canonical, body, jsonld = [], image
       <div class="topbar-status"><span class="live-dot" aria-hidden="true"></span><span>Nonstop rezervácie 24/7 · Základňa Kežmarok &amp; Vysoké Tatry</span></div>
       <div class="topbar-right">
         <span class="topbar-pill">CENA DOHODOU</span>
-        <a href="tel:+${SITE.phoneRaw}" class="mono-link">${SITE.phoneDisplay}</a>
-        <span class="sep" aria-hidden="true">/</span>
-        <a href="mailto:${SITE.email}">${SITE.email}</a>
+        ${phoneLink}${phoneLink && emailLink ? '<span class="sep" aria-hidden="true">/</span>' : ''}${emailLink}
       </div>
     </div>
   </div>
@@ -138,7 +140,7 @@ ${body.replaceAll('../index.html', root + 'index.html')}
   </footer>
 
   <div class="mobile-dock" aria-label="Rýchle akcie na mobile">
-    <a href="tel:+${SITE.phoneRaw}" class="dock-btn dock-ghost">Zavolať</a>
+    <a href="${root}index.html#sluzby" class="dock-btn dock-ghost">Služby</a>
     <a href="${root}blog/" class="dock-btn dock-ghost">Blog</a>
     <a href="${root}index.html#rezervacia" class="dock-btn dock-gold">Dopyt</a>
   </div>
@@ -172,7 +174,7 @@ const faqBlock = (faq) => `<div class="faq-list">${faq.map(([q, a], i) => `<deta
 const ctaBand = (root, { title, text, href, label = 'Nezáväzný dopyt' }) => `
     <section class="section"><div class="container"><div class="cta-band">
       <div><span class="pill-agreement">Cena dohodou</span><h2 style="margin-top:.7rem">${title}</h2><p>${text}</p></div>
-      <div class="cta-row"><a class="btn btn-gold" href="${root}${href}">${label}</a><a class="btn btn-ghost" href="tel:+${SITE.phoneRaw}">Zavolať ${SITE.phoneDisplay}</a></div>
+      <div class="cta-row"><a class="btn btn-gold" href="${root}${href}">${label}</a>${/^\d{7,15}$/.test(SITE.phoneRaw) && !/0{6,}/.test(SITE.phoneRaw) ? `<a class="btn btn-ghost" href="tel:+${esc(SITE.phoneRaw)}">Zavolať ${esc(SITE.phoneDisplay)}</a>` : ''}</div>
     </div></div></section>`;
 
 const routeCard = (root, r) => {
@@ -257,7 +259,7 @@ function servicePage(s) {
   return layout({
     depth: 2, title: s.title, description: s.description, canonical: urlFor(`sluzby/${s.slug}/`), image: s.image, active: 'services', body,
     jsonld: [
-      { '@context': 'https://schema.org', '@type': 'Service', name: stripTags(s.h1), description: s.description, areaServed: 'Kežmarok, Vysoké Tatry, Slovensko, Poľsko, Rakúsko, Maďarsko', provider: { '@type': 'TaxiService', name: SITE.brand, telephone: `+${SITE.phoneRaw}` }, offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', description: 'Cena dohodou' } } },
+      { '@context': 'https://schema.org', '@type': 'Service', name: stripTags(s.h1), description: s.description, areaServed: 'Kežmarok, Vysoké Tatry, Slovensko, Poľsko, Rakúsko, Maďarsko', provider: { '@type': 'TaxiService', name: SITE.brand, ...(/^\d{7,15}$/.test(SITE.phoneRaw) && !/0{6,}/.test(SITE.phoneRaw) ? { telephone: `+${SITE.phoneRaw}` } : {}) }, offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', description: 'Cena dohodou' } } },
       ldFaq(s.faq), ldBreadcrumb([['Domov', ''], [s.navLabel, `sluzby/${s.slug}/`]]),
     ],
   });

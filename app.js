@@ -3,9 +3,9 @@
  * Tu na jednom mieste upravíte telefónne číslo, e-mail a WhatsApp kontakt.
  */
 const SITE_CONFIG = {
-  phoneDisplay: '+421 900 000 000',
-  phoneRaw: '421900000000',
-  email: 'info@prepravakezmarok.sk'
+  phoneDisplay: '',
+  phoneRaw: '',
+  email: ''
 };
 
 const ROUTES = [
@@ -310,6 +310,7 @@ const I18N = {
     'plan.sub': 'Zadajte cieľové letisko a čas vášho odletu (alebo začiatku svadby). Plánovač vypočíta odporúčaný čas pristavenia vozidla vrátane cestovnej a letiskovej rezervy a pripraví podklad pre individuálnu cenu dohodou.',
     'plan.routeLabel': 'Cieľová destinácia z Kežmarku',
     'plan.timeLabel': 'Čas odletu / začiatku akcie',
+    'plan.dateLabel': 'Dátum odletu / začiatku akcie',
     'plan.bufferLabel': 'Rezerva na letisku / mieste',
     'plan.buf120': '2 hod. pred odletom (štandard)',
     'plan.buf150': '2,5 hod. (podaná batožina / rodina)',
@@ -354,7 +355,8 @@ const I18N = {
     'book.step3.d': 'Čierny Hyundai Staria 8+1 vás vyzdvihne v dohodnutom čase.',
     'contact.phoneLabel': 'Nonstop Telefón / WhatsApp',
     'contact.emailLabel': 'E-mailová objednávka',
-    'contact.placeholderNote': 'Ukážkový kontakt — upravíte v SITE_CONFIG (app.js)',
+    'contact.placeholderNote': 'Priamy kontakt bude doplnený.',
+    'contact.unavailable': 'Priamy telefón ani e-mail zatiaľ nie sú nastavené.',
     'contact.areaNote': 'Kežmarok · Poprad · Vysoké Tatry · Celá EÚ',
     'form.heading': 'Dopyt na prepravu (8+1)',
     'form.name': 'Meno a priezvisko *',
@@ -382,7 +384,7 @@ const I18N = {
     'footer.navTitle': 'Navigácia & Blog',
     'footer.airportsTitle': 'Obsluhované destinácie',
     'footer.base': 'Základňa: Kežmarok, Prešovský kraj, Slovensko',
-    'dock.call': 'Zavolať',
+    'dock.call': 'Služby',
     'dock.book': 'Dopyt'
   },
   en: {
@@ -470,6 +472,7 @@ const I18N = {
     'plan.sub': 'Select your airport and flight departure time (or wedding start). The planner calculates your recommended Kežmarok pickup time including road and terminal buffers, ready for a tailored quote.',
     'plan.routeLabel': 'Destination from Kežmarok',
     'plan.timeLabel': 'Flight departure / event time',
+    'plan.dateLabel': 'Flight date / event date',
     'plan.bufferLabel': 'Airport / venue arrival buffer',
     'plan.buf120': '2 hrs before flight (standard)',
     'plan.buf150': '2.5 hrs (checked bags / family)',
@@ -514,7 +517,8 @@ const I18N = {
     'book.step3.d': 'Your black Hyundai Staria 8+1 arrives right on schedule.',
     'contact.phoneLabel': '24/7 Phone / WhatsApp',
     'contact.emailLabel': 'Email Dispatch',
-    'contact.placeholderNote': 'Sample contact — edit in SITE_CONFIG (app.js)',
+    'contact.placeholderNote': 'Direct contact details will be added.',
+    'contact.unavailable': 'A direct phone number or email has not been configured yet.',
     'contact.areaNote': 'Kežmarok · Poprad · High Tatras · EU-wide',
     'form.heading': 'Transport Quote Request (8+1)',
     'form.name': 'Full name *',
@@ -542,12 +546,13 @@ const I18N = {
     'footer.navTitle': 'Navigation & Blog',
     'footer.airportsTitle': 'Served Destinations',
     'footer.base': 'Base: Kežmarok, Slovakia',
-    'dock.call': 'Call',
+    'dock.call': 'Services',
     'dock.book': 'Quote'
   }
 };
 
-let currentLang = localStorage.getItem('staria_lang') === 'en' ? 'en' : 'sk';
+let currentLang = 'sk';
+try { currentLang = localStorage.getItem('staria_lang') === 'en' ? 'en' : 'sk'; } catch { /* storage may be disabled */ }
 let currentCabinMode = 'full';
 let currentRouteFilter = 'all';
 
@@ -690,6 +695,7 @@ function updateDeparturePlanner() {
   const bufferSelect = document.getElementById('planBuffer');
   const kmInput = document.getElementById('planKm');
   const paxInput = document.getElementById('planPax');
+  const dateInput = document.getElementById('planTargetDate');
   if (!routeSelect || !timeInput) return;
 
   const route = ROUTES.find((r) => r.key === routeSelect.value);
@@ -701,9 +707,9 @@ function updateDeparturePlanner() {
 
   document.getElementById('planPaxVal').textContent = String(pax);
 
-  const parts = (timeInput.value || '14:30').split(':');
-  const targetH = Number(parts[0]) || 14;
-  const targetM = Number(parts[1]) || 30;
+  const parts = (timeInput.value || '14:30').split(':').map(Number);
+  const targetH = Number.isFinite(parts[0]) ? parts[0] : 14;
+  const targetM = Number.isFinite(parts[1]) ? parts[1] : 30;
   const targetFormatted = `${String(targetH).padStart(2, '0')}:${String(targetM).padStart(2, '0')}`;
 
   let rawPickup = targetH * 60 + targetM - (driveMin + safetyMin + checkInMin);
@@ -717,14 +723,28 @@ function updateDeparturePlanner() {
   const pickHH = String(Math.floor(rawPickup / 60)).padStart(2, '0');
   const pickMM = String(rawPickup % 60).padStart(2, '0');
 
-  const dayBadge = prevDay
-    ? (currentLang === 'sk' ? ' (deň vopred)' : ' (prev. evening)')
-    : '';
+  const targetDate = dateInput?.value || '';
+  let pickupDate = targetDate;
+  if (targetDate && prevDay) {
+    const [year, month, day] = targetDate.split('-').map(Number);
+    const date = new Date(year, month - 1, day, 12);
+    date.setDate(date.getDate() - 1);
+    pickupDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  }
+  const pickupDateEl = document.getElementById('planPickupDate');
+  if (pickupDateEl) {
+    pickupDateEl.dataset.date = pickupDate;
+    pickupDateEl.textContent = pickupDate
+      ? new Intl.DateTimeFormat(currentLang === 'sk' ? 'sk-SK' : 'en-GB', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        }).format(new Date(`${pickupDate}T12:00:00`))
+      : (currentLang === 'sk' ? 'Vyberte dátum cesty' : 'Choose a travel date');
+  }
 
   document.getElementById('planPickupTime').textContent = `${pickHH}:${pickMM}`;
   document.getElementById('planMeta').textContent = currentLang === 'sk'
-    ? `Pre termín o ${targetFormatted}${dayBadge} · ${km} km · vrátane dopravnej rezervy`
-    : `For ${targetFormatted}${dayBadge} · ${km} km · road & check-in buffer included`;
+    ? `Pre termín o ${targetFormatted} · ${km} km · vrátane dopravnej rezervy`
+    : `For ${targetFormatted} · ${km} km · road & check-in buffer included`;
 
   document.getElementById('planDriveSummary').textContent =
     `${formatDurationMinutes(driveMin)} + ${safetyMin} min`;
@@ -757,7 +777,7 @@ function updateDynamicFormField() {
 
 function applyLanguage(lang) {
   currentLang = lang;
-  localStorage.setItem('staria_lang', lang);
+  try { localStorage.setItem('staria_lang', lang); } catch { /* storage may be disabled */ }
   document.documentElement.lang = lang;
   const dict = I18N[lang];
 
@@ -779,25 +799,34 @@ function applyLanguage(lang) {
   renderRoutes();
   updateDeparturePlanner();
   updateDynamicFormField();
+  applyContactConfig();
 }
 
 function applyContactConfig() {
-  const telHref = `tel:+${SITE_CONFIG.phoneRaw}`;
-  const mailHref = `mailto:${SITE_CONFIG.email}`;
+  const phoneConfigured = /^\d{7,15}$/.test(SITE_CONFIG.phoneRaw) && !/0{6,}/.test(SITE_CONFIG.phoneRaw);
+  const emailConfigured = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(SITE_CONFIG.email) && SITE_CONFIG.email.toLowerCase() !== 'info@prepravakezmarok.sk';
+  const telHref = phoneConfigured ? `tel:+${SITE_CONFIG.phoneRaw}` : '';
+  const mailHref = emailConfigured ? `mailto:${SITE_CONFIG.email}` : '';
 
   const setIf = (id, fn) => {
     const el = document.getElementById(id);
     if (el) fn(el);
   };
 
-  setIf('contactPhone', (el) => { el.textContent = SITE_CONFIG.phoneDisplay; });
-  setIf('contactEmail', (el) => { el.textContent = SITE_CONFIG.email; });
-  setIf('topPhoneLink', (el) => { el.textContent = SITE_CONFIG.phoneDisplay; el.href = telHref; });
-  setIf('topEmailLink', (el) => { el.textContent = SITE_CONFIG.email; el.href = mailHref; });
-  setIf('cardPhoneLink', (el) => { el.href = telHref; });
-  setIf('cardEmailLink', (el) => { el.href = mailHref; });
-  setIf('dockCallLink', (el) => { el.href = telHref; });
+  setIf('contactPhone', (el) => { el.textContent = phoneConfigured ? SITE_CONFIG.phoneDisplay : (currentLang === 'sk' ? 'Telefón bude doplnený' : 'Phone will be added'); });
+  setIf('contactEmail', (el) => { el.textContent = emailConfigured ? SITE_CONFIG.email : (currentLang === 'sk' ? 'E-mail bude doplnený' : 'Email will be added'); });
+  ['topPhoneLink', 'cardPhoneLink'].forEach((id) => setIf(id, (el) => {
+    if (phoneConfigured) el.href = telHref;
+    else { el.removeAttribute('href'); el.hidden = true; }
+  }));
+  ['topEmailLink', 'cardEmailLink'].forEach((id) => setIf(id, (el) => {
+    if (emailConfigured) el.href = mailHref;
+    else { el.removeAttribute('href'); el.hidden = true; }
+  }));
+  setIf('contactUnavailable', (el) => { el.hidden = phoneConfigured || emailConfigured; });
+  setIf('contactPanel', (el) => { el.hidden = !phoneConfigured && !emailConfigured; });
   setIf('yearSpan', (el) => { el.textContent = String(new Date().getFullYear()); });
+  window.__STARIA_CONTACT__ = { phoneConfigured, emailConfigured, phoneRaw: SITE_CONFIG.phoneRaw, email: SITE_CONFIG.email };
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -815,26 +844,42 @@ document.addEventListener('DOMContentLoaded', () => {
   // Default booking date to tomorrow 09:00
   const fDate = document.getElementById('fDate');
   if (fDate && !fDate.value) {
-    const tomorrow = new Date(Date.now() + 86400000);
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
     tomorrow.setHours(9, 0, 0, 0);
     const pad = (n) => String(n).padStart(2, '0');
     fDate.value = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}T09:00`;
   }
+  const today = new Date();
+  const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  if (fDate) fDate.min = `${todayIso}T00:00`;
+  const plannerDate = document.getElementById('planTargetDate');
+  if (plannerDate) plannerDate.min = todayIso;
+  if (plannerDate && !plannerDate.value && fDate?.value) plannerDate.value = fDate.value.slice(0, 10);
 
   // Mobile Menu
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
   if (menuToggle && navLinks) {
+    const closeMenu = (restoreFocus = false) => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) menuToggle.focus();
+    };
     menuToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
     navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', () => closeMenu());
     });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) closeMenu(true);
+    });
+    document.addEventListener('click', (event) => {
+      if (navLinks.classList.contains('open') && !navLinks.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+    });
+    window.addEventListener('resize', () => { if (window.innerWidth > 760) closeMenu(); }, { passive: true });
   }
 
   // Language Switcher
@@ -969,6 +1014,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateDeparturePlanner();
   });
   document.getElementById('planTargetTime')?.addEventListener('input', updateDeparturePlanner);
+  document.getElementById('planTargetDate')?.addEventListener('change', updateDeparturePlanner);
   document.getElementById('planBuffer')?.addEventListener('change', updateDeparturePlanner);
   document.getElementById('planTripMode')?.addEventListener('change', updateDeparturePlanner);
   document.getElementById('planPax')?.addEventListener('input', updateDeparturePlanner);
@@ -982,9 +1028,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('fPax').value = document.getElementById('planPax').value;
     const pickupHHMM = document.getElementById('planPickupTime').textContent;
     const fDateEl = document.getElementById('fDate');
-    if (fDateEl && fDateEl.value.includes('T')) {
-      fDateEl.value = `${fDateEl.value.split('T')[0]}T${pickupHHMM}`;
-    }
+    const pickupDate = document.getElementById('planPickupDate')?.dataset.date;
+    if (fDateEl && pickupDate) fDateEl.value = `${pickupDate}T${pickupHHMM}`;
 
     const modeVal = document.getElementById('planTripMode').value;
     const modeLabel = modeVal === 'roundtrip'
@@ -1105,26 +1150,39 @@ document.addEventListener('DOMContentLoaded', () => {
       combinedNotes ? `Poznámka: ${combinedNotes}` : ''
     ].filter(Boolean).join('\n');
 
-    const waUrl = `https://wa.me/${SITE_CONFIG.phoneRaw}?text=${encodeURIComponent(summary)}`;
-    const mailUrl = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`Dopyt prepravy (Cena dohodou): ${pickupLocation} → ${destination}`)}&body=${encodeURIComponent(summary)}`;
+    const phoneConfigured = window.__STARIA_CONTACT__?.phoneConfigured === true;
+    const emailConfigured = window.__STARIA_CONTACT__?.emailConfigured === true;
+    const waUrl = phoneConfigured ? `https://wa.me/${SITE_CONFIG.phoneRaw}?text=${encodeURIComponent(summary)}` : '';
+    const mailUrl = emailConfigured ? `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`Dopyt prepravy (Cena dohodou): ${pickupLocation} → ${destination}`)}&body=${encodeURIComponent(summary)}` : '';
 
     const out = document.getElementById('bookingOutput');
     out.hidden = false;
     out.innerHTML = `
-      <strong>${currentLang === 'sk' ? 'Dopyt (Cena dohodou) je pripravený na odoslanie:' : 'Your quote inquiry (Price by agreement) is ready:'}</strong>
+      <strong>${currentLang === 'sk' ? (phoneConfigured || emailConfigured ? 'Dopyt (Cena dohodou) je pripravený na odoslanie:' : 'Dopyt (Cena dohodou) je pripravený na skopírovanie:') : (phoneConfigured || emailConfigured ? 'Your quote inquiry (Price by agreement) is ready to send:' : 'Your quote inquiry (Price by agreement) is ready to copy:')}</strong>
+      ${!phoneConfigured && !emailConfigured ? `<p>${currentLang === 'sk' ? 'Priamy telefón ani e-mail zatiaľ nie sú nastavené. Dopyt si môžete skopírovať, no web ho nedokáže odoslať.' : 'No phone or email is configured yet. You can copy this inquiry, but the website cannot send it.'}</p>` : ''}
       <pre class="ticket-pre"></pre>
       <div class="actions-row">
-        <a class="btn btn-sm btn-gold" href="${waUrl}" target="_blank" rel="noopener">Odoslať cez WhatsApp</a>
-        <a class="btn btn-sm btn-ghost" href="${mailUrl}">Odoslať E-mailom</a>
+        ${phoneConfigured ? `<a class="btn btn-sm btn-gold" href="${waUrl}" target="_blank" rel="noopener">Odoslať cez WhatsApp</a>` : ''}
+        ${emailConfigured ? `<a class="btn btn-sm btn-ghost" href="${mailUrl}">Odoslať E-mailom</a>` : ''}
         <button type="button" class="btn btn-sm btn-ghost" id="copyTicketBtn">${currentLang === 'sk' ? 'Skopírovať text' : 'Copy text'}</button>
       </div>
     `;
     out.querySelector('.ticket-pre').textContent = summary;
 
-    document.getElementById('copyTicketBtn').addEventListener('click', () => {
-      navigator.clipboard?.writeText(summary);
-      document.getElementById('copyTicketBtn').textContent = currentLang === 'sk' ? 'Skopírované ✓' : 'Copied ✓';
-      showToast(currentLang === 'sk' ? 'Dopyt bol skopírovaný do schránky.' : 'Inquiry copied to clipboard.');
+    document.getElementById('copyTicketBtn').addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(summary);
+        document.getElementById('copyTicketBtn').textContent = currentLang === 'sk' ? 'Skopírované ✓' : 'Copied ✓';
+        showToast(currentLang === 'sk' ? 'Dopyt bol skopírovaný do schránky.' : 'Inquiry copied to clipboard.');
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(out.querySelector('.ticket-pre'));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        showToast(currentLang === 'sk' ? 'Text dopytu je označený. Skopírujte ho cez Ctrl+C alebo Kopírovať.' : 'Inquiry text is selected. Copy it with Ctrl+C or Copy.');
+      }
     });
   });
 

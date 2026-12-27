@@ -51,9 +51,7 @@
       </div>
       <div class="topbar-right">
         <span class="topbar-pill" data-i18n="topbar.pricing">CENA DOHODOU</span>
-        <a href="tel:+421900000000" id="topPhoneLink" class="mono-link">+421 900 000 000</a>
-        <span class="sep" aria-hidden="true">/</span>
-        <a href="mailto:info@prepravakezmarok.sk" id="topEmailLink">info@prepravakezmarok.sk</a>
+        <a href="#rezervacia" class="topbar-contact-link" data-i18n="nav.book">Nezáväzný dopyt</a>
       </div>
     </div>
   </div>
@@ -578,6 +576,12 @@
                 <input type="time" id="planTargetTime" value="14:30" />
               </div>
               <div class="field">
+                <label for="planTargetDate" data-i18n="plan.dateLabel">Dátum odletu / začiatku akcie</label>
+                <input type="date" id="planTargetDate" />
+              </div>
+            </div>
+
+            <div class="field">
                 <label for="planBuffer" data-i18n="plan.bufferLabel">Rezerva na letisku / mieste</label>
                 <select id="planBuffer">
                   <option value="120" selected data-i18n="plan.buf120">2 hod. pred odletom (štandard)</option>
@@ -585,7 +589,6 @@
                   <option value="180" data-i18n="plan.buf180">3 hod. (diaľkový let mimo EÚ)</option>
                   <option value="30" data-i18n="plan.buf30">30 min. (svadba / oslava / stretnutie)</option>
                 </select>
-              </div>
             </div>
 
             <div class="form-row">
@@ -621,6 +624,7 @@
 
           <p class="planner-label" data-i18n="plan.pickupHeading">Odporúčaný odchod z Kežmarku</p>
           <div class="calc-price mono" id="planPickupTime">09:10</div>
+          <p class="planner-date mono" id="planPickupDate" aria-live="polite">Vyberte dátum cesty</p>
           <p class="calc-meta" id="planMeta">Pre odlet o 14:30 · 175 km · vrátane dopravnej rezervy</p>
 
           <div class="calc-breakdown">
@@ -817,18 +821,19 @@
             </div>
           </div>
 
-          <div class="contact-panel">
-            <a href="tel:+421900000000" class="contact-box" id="cardPhoneLink">
+          <div class="contact-panel" id="contactPanel">
+            <a class="contact-box" id="cardPhoneLink">
               <span class="c-label" data-i18n="contact.phoneLabel">Nonstop Telefón / WhatsApp</span>
-              <strong class="mono" id="contactPhone">+421 900 000 000</strong>
-              <small data-i18n="contact.placeholderNote">Ukážkový kontakt — upravíte v SITE_CONFIG (app.js)</small>
+              <strong class="mono" id="contactPhone">Telefón bude doplnený</strong>
+              <small data-i18n="contact.placeholderNote">Priamy kontakt bude doplnený.</small>
             </a>
-            <a href="mailto:info@prepravakezmarok.sk" class="contact-box" id="cardEmailLink">
+            <a class="contact-box" id="cardEmailLink">
               <span class="c-label" data-i18n="contact.emailLabel">E-mailová objednávka</span>
-              <strong id="contactEmail">info@prepravakezmarok.sk</strong>
+              <strong id="contactEmail">E-mail bude doplnený</strong>
               <small data-i18n="contact.areaNote">Kežmarok · Poprad · Vysoké Tatry · Celá EÚ</small>
             </a>
           </div>
+          <p class="contact-unavailable" id="contactUnavailable" role="status" data-i18n="contact.unavailable" hidden>Priamy telefón ani e-mail zatiaľ nie sú nastavené.</p>
         </div>
 
         <form class="booking-form" id="bookingForm" novalidate>
@@ -1025,11 +1030,11 @@
 
   <!-- Mobile Sticky Quick-Action Bar -->
   <div class="mobile-dock" aria-label="Rýchle akcie na mobile">
-    <a href="tel:+421900000000" id="dockCallLink" class="dock-btn dock-ghost">
+    <a href="#sluzby" id="dockCallLink" class="dock-btn dock-ghost">
       <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
-        <path d="M4.5 3.5H7.5L9 7.2L7 8.7C7.9 10.6 9.4 12.1 11.3 13L12.8 11L16.5 12.5V15.5C16.5 16.3 15.8 17 15 17C8.9 16.6 3.4 11.1 3 5C3 4.2 3.7 3.5 4.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M4 5.2h12M4 10h12M4 14.8h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
       </svg>
-      <span data-i18n="dock.call">Zavolať</span>
+      <span data-i18n="dock.call">Služby</span>
     </a>
     <a href="blog/" class="dock-btn dock-ghost">Blog</a>
     <a href="#rezervacia" class="dock-btn dock-gold" data-i18n="dock.book">Dopyt</a>

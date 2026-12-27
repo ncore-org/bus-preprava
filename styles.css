@@ -212,6 +212,11 @@ textarea {
   color: var(--gold-light);
 }
 
+.topbar-contact-link {
+  color: var(--text-secondary);
+  transition: color 180ms var(--ease);
+}
+
 .sep {
   color: var(--text-muted);
 }
@@ -1248,6 +1253,14 @@ input[type="range"] {
   margin: 0.15rem 0 0.35rem;
 }
 
+.planner-date {
+  margin: -0.5rem 0 0.55rem;
+  color: var(--gold-light);
+  font-size: 0.83rem;
+  letter-spacing: 0.025em;
+  text-transform: capitalize;
+}
+
 .calc-meta {
   margin: 0 0 1.25rem;
   color: var(--text-secondary);
@@ -1516,6 +1529,22 @@ input[type="range"] {
 
 .contact-box:hover {
   border-color: var(--border-strong);
+}
+
+.contact-box[hidden],
+.contact-panel[hidden],
+.contact-unavailable[hidden] {
+  display: none;
+}
+
+.contact-unavailable {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
 }
 
 .c-label {

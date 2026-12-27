@@ -6,9 +6,9 @@ export const SITE = {
   tagline: 'Executive Transfer · 8+1',
   origin: 'https://ncore-org.github.io',
   basePath: '/bus-preprava',
-  phoneDisplay: '+421 900 000 000',
-  phoneRaw: '421900000000',
-  email: 'info@prepravakezmarok.sk',
+  phoneDisplay: '',
+  phoneRaw: '',
+  email: '',
   updated: '2026-12-27',
 };
 
