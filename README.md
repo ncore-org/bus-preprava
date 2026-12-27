@@ -39,9 +39,13 @@ bus-preprava/
 
 ## Lokálne spustenie (Full-Stack Node 22 / Docker)
 ```bash
+# Spustenie jednotkových testov
 npm test
+
+# Spustenie full-stack API + web servera na http://localhost:3000
 npm start
-# alebo
+
+# Alebo cez Docker Compose
 docker compose up --build -d
 ```
 

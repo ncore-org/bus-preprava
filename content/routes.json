@@ -1,0 +1,122 @@
+[
+  {
+    "key": "poprad",
+    "cat": "airport",
+    "sk": "Letisko Poprad-Tatry (TAT)",
+    "skSub": "Priamy letiskový transfer od dverí k terminálu",
+    "en": "Poprad-Tatry Airport (TAT)",
+    "enSub": "Direct door-to-terminal airport transfer",
+    "km": 18,
+    "driveMin": 22,
+    "safetyMin": 15,
+    "timeLabel": "22 min"
+  },
+  {
+    "key": "tatry",
+    "cat": "tatry",
+    "sk": "Tatranská Lomnica / Starý Smokovec",
+    "skSub": "Hotely, lanovky, turistika a lyžiarske strediská",
+    "en": "Tatranská Lomnica / Starý Smokovec",
+    "enSub": "Hotels, cable cars, hiking & ski resorts",
+    "km": 16,
+    "driveMin": 20,
+    "safetyMin": 10,
+    "timeLabel": "20 min"
+  },
+  {
+    "key": "strbske",
+    "cat": "tatry",
+    "sk": "Štrbské Pleso (Vysoké Tatry)",
+    "skSub": "Celoročný súkromný odvoz pre rodiny a skupiny",
+    "en": "Štrbské Pleso (High Tatras)",
+    "enSub": "Private year-round alpine resort transfer",
+    "km": 34,
+    "driveMin": 40,
+    "safetyMin": 15,
+    "timeLabel": "40 min"
+  },
+  {
+    "key": "zakopane",
+    "cat": "tatry",
+    "sk": "Zakopane / Białka Tatrzańska (PL)",
+    "skSub": "Termálne kúpele, trhy a skupinové výlety",
+    "en": "Zakopane / Białka Tatrzańska (PL)",
+    "enSub": "Thermal spas & group day trips",
+    "km": 58,
+    "driveMin": 70,
+    "safetyMin": 20,
+    "timeLabel": "1 h 10 min"
+  },
+  {
+    "key": "kosice",
+    "cat": "airport",
+    "sk": "Letisko Košice (KSC)",
+    "skSub": "Monitoring príletu a prispôsobenie pri meškaní letu",
+    "en": "Košice International Airport (KSC)",
+    "enSub": "Live flight tracking & delay buffer",
+    "km": 135,
+    "driveMin": 100,
+    "safetyMin": 25,
+    "timeLabel": "1 h 40 min"
+  },
+  {
+    "key": "krakov",
+    "cat": "airport",
+    "sk": "Letisko Krakov Balice (KRK)",
+    "skSub": "Najobľúbenejšie medzinárodné letecké spojenie zo Spiša",
+    "en": "Kraków John Paul II Airport (KRK)",
+    "enSub": "Most popular international airport route from Spiš",
+    "km": 175,
+    "driveMin": 165,
+    "safetyMin": 35,
+    "timeLabel": "2 h 45 min"
+  },
+  {
+    "key": "budapest",
+    "cat": "airport",
+    "sk": "Letisko Budapešť Ferenc Liszt (BUD)",
+    "skSub": "Diaľničná preprava pre až 8 cestujúcich s batožinou",
+    "en": "Budapest Ferenc Liszt Airport (BUD)",
+    "enSub": "Long-distance executive transfer up to 8 pax",
+    "km": 290,
+    "driveMin": 225,
+    "safetyMin": 40,
+    "timeLabel": "3 h 45 min"
+  },
+  {
+    "key": "bratislava",
+    "cat": "airport",
+    "sk": "Letisko Bratislava (BTS)",
+    "skSub": "Súkromná jazda po diaľnici bez prestupov",
+    "en": "Bratislava Airport (BTS)",
+    "enSub": "Direct private motorway transfer",
+    "km": 345,
+    "driveMin": 230,
+    "safetyMin": 40,
+    "timeLabel": "3 h 50 min"
+  },
+  {
+    "key": "vieden",
+    "cat": "airport",
+    "sk": "Letisko Viedeň Schwechat (VIE)",
+    "skSub": "Prvotriedny diaľkový transfer priamo pred odletovú halu",
+    "en": "Vienna International Airport (VIE)",
+    "enSub": "Executive departure-hall drop-off & pickup",
+    "km": 410,
+    "driveMin": 270,
+    "safetyMin": 45,
+    "timeLabel": "4 h 30 min"
+  },
+  {
+    "key": "svadba",
+    "cat": "event",
+    "sk": "Svadby, rodinné oslavy a nočný rozvoz hostí",
+    "skSub": "Čierny Hyundai Staria s vodičom a individuálnou pohotovosťou",
+    "en": "Weddings, Celebrations & Night Guest Shuttle",
+    "enSub": "Black Hyundai Staria with chauffeur & custom standby schedule",
+    "km": 60,
+    "driveMin": 60,
+    "safetyMin": 15,
+    "timeLabel": "Podľa harmonogramu"
+  }
+]

@@ -203,6 +203,12 @@ const CABIN_MODES = {
   }
 };
 
+const PHOTO_SRC = {
+  hero: 'assets/staria-hero.webp',
+  interior: 'assets/staria-interior.webp',
+  occasions: 'assets/staria-occasions.webp'
+};
+
 const PHOTO_CAPTIONS = {
   hero: {
     sk: 'Hyundai Staria Obsidian Black (8+1) — Základňa Kežmarok & Vysoké Tatry',
@@ -220,6 +226,9 @@ const PHOTO_CAPTIONS = {
 
 const I18N = {
   sk: {
+    'hr.title': 'Trasy z Kežmarku naživo',
+    'hr.hint': 'klikni na cieľ',
+    'common.more': 'Viac o službe →',
     'a11y.skip': 'Preskočiť na hlavný obsah',
     'common.dohodou': 'Cena dohodou',
     'common.priceByAgreement': 'Cena prepravy: Dohodou',
@@ -238,11 +247,6 @@ const I18N = {
     'hero.lead': 'Spoľahlivý odvoz z Kežmarku a okolia na medzinárodné letiská, svadby, rodinné oslavy, firemné podujatia a výlety do Tatier. Súkromné vozidlo v čiernej metalíze pre až 8 pasažierov s osobným vodičom a férovou cenou dohodou.',
     'hero.ctaPrimary': 'Vyžiadať cenu dohodou',
     'hero.ctaSecondary': 'Plánovač odletu z Kežmarku',
-    'hero.kpi1Label': 'Kapacita vozidla',
-    'hero.kpi2Label': 'Farba & prevedenie',
-    'hero.kpi2Val': 'Čierna metalíza',
-    'hero.kpi3Label': 'Cenové podmienky',
-    'hero.kpi3Val': 'Cena dohodou',
     'hero.captionTitle': 'Obsidian Black · 8 pasažierov + vodič',
     'gal.t1': '01 · Exteriér Tatry',
     'gal.t2': '02 · Interiér 8+1',
@@ -271,13 +275,13 @@ const I18N = {
     'services.s4.t': 'Tatry, lyžovačky a rodinné výlety',
     'services.s4.d': 'Pohodlný odvoz do Tatranskej Lomnice, Starého Smokovca, na Štrbské Pleso, do Bachledky, Pienin či Zakopaného — vrátane lyží, snowboardov a detských kočíkov.',
     'vehicle.kicker': 'Flotila · Vlajková loď',
-    'vehicle.desc': 'Moderná aerodynamická silueta v čiernej farbe, panoramatické tónované okná a nadštandardný vnútorný priestor pre 8 pasažierov + vodiča.',
+    'vehicle.desc': 'Moderná aerodynamická silueta v čiernej farbe, tmavé tónované okná a nadštandardný vnútorný priestor pre 8 pasažierov + vodiča.',
     'vehicle.photoCap': 'Klimatizovaná kabína s elektrickými posuvnými dverami z oboch strán',
     'am.acTitle': '3-zónová klimatizácia',
     'am.acDesc': 'Samostatné stropné výduchy pre každý rad sedadiel',
     'am.usbTitle': 'USB nabíjanie v každom rade',
     'am.usbDesc': 'Nabité telefóny a tablety aj na dlhých trasách',
-    'am.glassTitle': 'Tónované panoramatické sklá',
+    'am.glassTitle': 'Tmavé tónované okná',
     'am.glassDesc': 'Diskrétne súkromie pre VIP hostí aj rodiny',
     'am.safeTitle': 'ISOFIX & asistenčné systémy',
     'am.safeDesc': 'Detská autosedačka pripravená na požiadanie',
@@ -382,6 +386,9 @@ const I18N = {
     'dock.book': 'Dopyt'
   },
   en: {
+    'hr.title': 'Live routes from Kežmarok',
+    'hr.hint': 'tap a destination',
+    'common.more': 'Learn more →',
     'a11y.skip': 'Skip to main content',
     'common.dohodou': 'By agreement',
     'common.priceByAgreement': 'Pricing: By agreement',
@@ -400,11 +407,6 @@ const I18N = {
     'hero.lead': 'Dependable door-to-door transfers from Kežmarok and the High Tatras to international airports, weddings, celebrations, corporate events, and mountain resorts. Private 8-passenger van with tailored pricing by agreement.',
     'hero.ctaPrimary': 'Request a Tailored Quote',
     'hero.ctaSecondary': 'Flight Departure Planner',
-    'hero.kpi1Label': 'Seating capacity',
-    'hero.kpi2Label': 'Exterior finish',
-    'hero.kpi2Val': 'Obsidian Black',
-    'hero.kpi3Label': 'Pricing terms',
-    'hero.kpi3Val': 'By agreement',
     'hero.captionTitle': 'Obsidian Black · 8 passengers + driver',
     'gal.t1': '01 · Tatras Exterior',
     'gal.t2': '02 · 8+1 Interior',
@@ -433,13 +435,13 @@ const I18N = {
     'services.s4.t': 'High Tatras, Ski & Private Tours',
     'services.s4.d': 'Spacious transfers to Tatranská Lomnica, Štrbské Pleso, Starý Smokovec, Bachledka, Pieniny, or Zakopane — skis and strollers welcome.',
     'vehicle.kicker': 'Fleet · Flagship Vehicle',
-    'vehicle.desc': 'Aerodynamic black metallic silhouette, dark privacy panoramic glass, and generous cabin comfort for 8 passengers + driver.',
+    'vehicle.desc': 'Aerodynamic black metallic silhouette, dark tinted privacy windows, and generous cabin comfort for 8 passengers + driver.',
     'vehicle.photoCap': 'Climate-controlled cabin with dual power sliding doors',
     'am.acTitle': '3-Zone Climate Control',
     'am.acDesc': 'Dedicated overhead vents for every seating row',
     'am.usbTitle': 'USB Charging in Every Row',
     'am.usbDesc': 'Keep phones and tablets powered throughout the ride',
-    'am.glassTitle': 'Tinted Panoramic Windows',
+    'am.glassTitle': 'Dark Tinted Windows',
     'am.glassDesc': 'Discreet privacy for VIP guests and families',
     'am.safeTitle': 'ISOFIX & Active Safety',
     'am.safeDesc': 'Child seat prepared upon request',
@@ -619,6 +621,10 @@ function renderCabinSvg(modeKey) {
   document.getElementById('cabinModeDesc').textContent = currentLang === 'sk' ? mode.descSk : mode.descEn;
 }
 
+function routeHref(r) {
+  return r.key === 'svadba' ? 'sluzby/svadby-oslavy/' : `trasy/${r.key}/`;
+}
+
 function renderRoutes() {
   const tbody = document.getElementById('routesBody');
   if (!tbody) return;
@@ -636,7 +642,7 @@ function renderRoutes() {
     return `
       <tr>
         <td>
-          <strong>${title}</strong>
+          <a class="route-link" href="${routeHref(r)}"><strong>${title}</strong></a>
           <span class="route-sub">${sub}</span>
         </td>
         <td class="mono">${r.km} km</td>
@@ -797,6 +803,7 @@ function applyContactConfig() {
 document.addEventListener('DOMContentLoaded', () => {
   applyContactConfig();
 
+  // Scroll progress bar & active nav link
   const progressEl = document.getElementById('scrollProgress');
   window.addEventListener('scroll', () => {
     if (!progressEl) return;
@@ -805,6 +812,7 @@ document.addEventListener('DOMContentLoaded', () => {
     progressEl.style.width = `${pct.toFixed(1)}%`;
   }, { passive: true });
 
+  // Default booking date to tomorrow 09:00
   const fDate = document.getElementById('fDate');
   if (fDate && !fDate.value) {
     const tomorrow = new Date(Date.now() + 86400000);
@@ -813,6 +821,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fDate.value = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}T09:00`;
   }
 
+  // Mobile Menu
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
   if (menuToggle && navLinks) {
@@ -828,16 +837,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Language Switcher
   document.getElementById('langToggle')?.addEventListener('click', () => {
     applyLanguage(currentLang === 'sk' ? 'en' : 'sk');
   });
 
+  // Lightbox Photo Viewer
   const dialog = document.getElementById('lightboxDialog');
   const lbImg = document.getElementById('lightboxImg');
   const lbCap = document.getElementById('lightboxCaption');
   const openLightbox = (key) => {
-    if (!dialog || !lbImg || !window.STARIA_MEDIA || !window.STARIA_MEDIA[key]) return;
-    lbImg.src = window.STARIA_MEDIA[key];
+    const src = PHOTO_SRC[key];
+    if (!dialog || !lbImg || !src) return;
+    lbImg.src = src;
     const cap = PHOTO_CAPTIONS[key];
     lbCap.textContent = cap ? (currentLang === 'sk' ? cap.sk : cap.en) : 'Hyundai Staria 8+1';
     lbImg.alt = lbCap.textContent;
@@ -858,6 +870,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === dialog) dialog.close();
   });
 
+  // Dispatch Console Mode Tabs
   document.querySelectorAll('.dc-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.dc-tab').forEach((t) => t.classList.remove('active'));
@@ -878,6 +891,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Quick Dispatch Form
   document.getElementById('quickDispatchForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const fromVal = document.getElementById('qbFrom').value.trim() || 'Kežmarok';
@@ -908,6 +922,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('planovac').scrollIntoView({ behavior: 'smooth' });
   });
 
+  // Service buttons prefill
   document.querySelectorAll('.js-prefill-service').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.getElementById('fServiceKind').value = btn.dataset.kind || 'wedding_event';
@@ -917,6 +932,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Cabin configurator tabs
   document.querySelectorAll('.cabin-mode-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.cabin-mode-btn').forEach((b) => {
@@ -929,6 +945,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Route category filter tabs
   document.querySelectorAll('.filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
@@ -938,6 +955,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Smart Departure Planner listeners
   const planRoute = document.getElementById('planRoute');
   const planKm = document.getElementById('planKm');
   planRoute?.addEventListener('change', () => {
@@ -987,6 +1005,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('fServiceKind')?.addEventListener('change', updateDynamicFormField);
 
+  // Accessible Booking Form Validation + Progressive Full-Stack Submit
   const requiredFields = [
     { id: 'fName', errId: 'errName', sk: 'Zadajte prosím vaše meno.', en: 'Please enter your name.' },
     { id: 'fPhone', errId: 'errPhone', sk: 'Zadajte telefónne číslo.', en: 'Please enter a phone number.' },
@@ -1039,6 +1058,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const rawNote = document.getElementById('fNote').value.trim();
     const combinedNotes = [extraDetail, rawNote].filter(Boolean).join(' · ');
 
+    // Progressive enhancement: try full-stack /api/inquiries endpoint if running on Node backend
     let serverTicket = null;
     try {
       const res = await fetch('/api/inquiries', {
@@ -1062,7 +1082,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (data && data.ticket) serverTicket = data.ticket;
       }
     } catch {
-      // Static GitHub Pages / OpenBot Site fallback
+      // Static GitHub Pages / OpenBot Site mode — generate client-side ticket seamlessly
     }
 
     const serviceNamesSk = {

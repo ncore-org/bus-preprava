@@ -29,11 +29,9 @@ jobs:
       - name: Run full-stack domain & API unit tests
         run: npm test
 
-      - name: Prepare clean static Pages bundle
+      - name: Generate static site bundle
         run: |
-          mkdir -p _site
-          cp index.html styles.css app.js favicon.svg manifest.webmanifest robots.txt sitemap.xml .nojekyll _site/
-          cp -r assets blog _site/
+          BUILD_OUT=_site node scripts/build.mjs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
