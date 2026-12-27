@@ -8,12 +8,20 @@
 
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, SERVICES, ROUTE_NOTES, ARTICLES, CATEGORY_LABELS, NEW_ARTICLE_META } from '../content/data.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(ROOT, process.env.BUILD_OUT ?? 'dist');
+const ASSET_VERSION = createHash('sha256')
+  .update(await readFile(path.join(ROOT, 'styles.css')))
+  .update(await readFile(path.join(ROOT, 'motion.css')))
+  .update(await readFile(path.join(ROOT, 'app.js')))
+  .update(await readFile(path.join(ROOT, 'motion.js')))
+  .digest('hex')
+  .slice(0, 12);
 const ROUTES = JSON.parse(await readFile(path.join(ROOT, 'content/routes.json'), 'utf8'));
 const BLOG_META = { ...JSON.parse(await readFile(path.join(ROOT, 'content/blog-meta.json'), 'utf8')), ...NEW_ARTICLE_META };
 
@@ -76,8 +84,8 @@ function layout({ depth, title, description, canonical, body, jsonld = [], image
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="${root}styles.css" />
-  <link rel="stylesheet" href="${root}motion.css" />
+  <link rel="stylesheet" href="${root}styles.css?v=${ASSET_VERSION}" />
+  <link rel="stylesheet" href="${root}motion.css?v=${ASSET_VERSION}" />
   ${ld}
 </head>
 <body>
@@ -153,7 +161,7 @@ ${body.replaceAll('../index.html', root + 'index.html')}
       document.querySelectorAll('.nav-dd-btn').forEach(function (b) { b.addEventListener('click', function () { var d = b.parentElement; var o = d.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); }); });
     })();
   </script>
-  <script src="${root}motion.js" defer></script>
+  <script src="${root}motion.js?v=${ASSET_VERSION}" defer></script>
 </body>
 </html>
 `;
@@ -482,7 +490,16 @@ async function main() {
   await mkdir(OUT, { recursive: true });
 
   for (const f of ['index.html', 'styles.css', 'motion.css', 'app.js', 'motion.js', 'favicon.svg', 'manifest.webmanifest', 'robots.txt']) {
-    await cp(path.join(ROOT, f), path.join(OUT, f));
+    if (f === 'index.html') {
+      const html = await readFile(path.join(ROOT, f), 'utf8');
+      await writeFile(path.join(OUT, f), html
+        .replace('href="styles.css"', `href="styles.css?v=${ASSET_VERSION}"`)
+        .replace('href="motion.css"', `href="motion.css?v=${ASSET_VERSION}"`)
+        .replace('src="app.js"', `src="app.js?v=${ASSET_VERSION}"`)
+        .replace('src="motion.js"', `src="motion.js?v=${ASSET_VERSION}"`));
+    } else {
+      await cp(path.join(ROOT, f), path.join(OUT, f));
+    }
   }
   await cp(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
   await writeFile(path.join(OUT, '.nojekyll'), '');
