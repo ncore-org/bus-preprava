@@ -1,405 +1,1112 @@
 /**
- * Centrálna konfigurácia pre Preprava Kežmarok.
- * Upravte telefón, e-mail, WhatsApp a orientačné sadzby na jednom mieste.
+ * Centrálna konfigurácia — STARIA KEŽMAROK (Preprava osôb 8+1 · Cena dohodou)
+ * Tu na jednom mieste upravíte telefónne číslo, e-mail a WhatsApp kontakt.
  */
 const SITE_CONFIG = {
   phoneDisplay: '+421 900 000 000',
   phoneRaw: '421900000000',
-  email: 'info@prepravakezmarok.sk',
-  baseFee: 18,
-  ratePerKm: 0.95,
-  roundtripDiscount: 0.92,
-  minPrice: 25
+  email: 'info@prepravakezmarok.sk'
 };
 
 const ROUTES = [
-  { key: 'poprad', sk: 'Letisko Poprad-Tatry (TAT)', en: 'Poprad-Tatry Airport (TAT)', km: 18, time: '~22 min', price: 35 },
-  { key: 'tatry', sk: 'Tatranská Lomnica / Starý Smokovec', en: 'Tatranská Lomnica / Starý Smokovec', km: 16, time: '~20 min', price: 30 },
-  { key: 'strbske', sk: 'Štrbské Pleso', en: 'Štrbské Pleso', km: 34, time: '~40 min', price: 55 },
-  { key: 'kosice', sk: 'Letisko Košice (KSC)', en: 'Košice Airport (KSC)', km: 135, time: '~1 h 45 min', price: 145 },
-  { key: 'krakov', sk: 'Letisko Krakov (KRK)', en: 'Kraków Airport (KRK)', km: 175, time: '~2 h 50 min', price: 185 },
-  { key: 'budapest', sk: 'Letisko Budapešť (BUD)', en: 'Budapest Airport (BUD)', km: 290, time: '~3 h 45 min', price: 295 },
-  { key: 'bratislava', sk: 'Letisko Bratislava (BTS)', en: 'Bratislava Airport (BTS)', km: 345, time: '~3 h 50 min', price: 340 },
-  { key: 'vieden', sk: 'Letisko Viedeň Schwechat (VIE)', en: 'Vienna Airport (VIE)', km: 410, time: '~4 h 30 min', price: 400 }
+  {
+    key: 'poprad',
+    cat: 'airport',
+    sk: 'Letisko Poprad-Tatry (TAT)',
+    skSub: 'Priamy letiskový transfer od dverí k terminálu',
+    en: 'Poprad-Tatry Airport (TAT)',
+    enSub: 'Direct door-to-terminal airport transfer',
+    km: 18,
+    driveMin: 22,
+    safetyMin: 15,
+    timeLabel: '22 min'
+  },
+  {
+    key: 'tatry',
+    cat: 'tatry',
+    sk: 'Tatranská Lomnica / Starý Smokovec',
+    skSub: 'Hotely, lanovky, turistika a lyžiarske strediská',
+    en: 'Tatranská Lomnica / Starý Smokovec',
+    enSub: 'Hotels, cable cars, hiking & ski resorts',
+    km: 16,
+    driveMin: 20,
+    safetyMin: 10,
+    timeLabel: '20 min'
+  },
+  {
+    key: 'strbske',
+    cat: 'tatry',
+    sk: 'Štrbské Pleso (Vysoké Tatry)',
+    skSub: 'Celoročný súkromný odvoz pre rodiny a skupiny',
+    en: 'Štrbské Pleso (High Tatras)',
+    enSub: 'Private year-round alpine resort transfer',
+    km: 34,
+    driveMin: 40,
+    safetyMin: 15,
+    timeLabel: '40 min'
+  },
+  {
+    key: 'zakopane',
+    cat: 'tatry',
+    sk: 'Zakopane / Białka Tatrzańska (PL)',
+    skSub: 'Termálne kúpele, trhy a skupinové výlety',
+    en: 'Zakopane / Białka Tatrzańska (PL)',
+    enSub: 'Thermal spas & group day trips',
+    km: 58,
+    driveMin: 70,
+    safetyMin: 20,
+    timeLabel: '1 h 10 min'
+  },
+  {
+    key: 'kosice',
+    cat: 'airport',
+    sk: 'Letisko Košice (KSC)',
+    skSub: 'Monitoring príletu a prispôsobenie pri meškaní letu',
+    en: 'Košice International Airport (KSC)',
+    enSub: 'Live flight tracking & delay buffer',
+    km: 135,
+    driveMin: 100,
+    safetyMin: 25,
+    timeLabel: '1 h 40 min'
+  },
+  {
+    key: 'krakov',
+    cat: 'airport',
+    sk: 'Letisko Krakov Balice (KRK)',
+    skSub: 'Najobľúbenejšie medzinárodné letecké spojenie zo Spiša',
+    en: 'Kraków John Paul II Airport (KRK)',
+    enSub: 'Most popular international airport route from Spiš',
+    km: 175,
+    driveMin: 165,
+    safetyMin: 35,
+    timeLabel: '2 h 45 min'
+  },
+  {
+    key: 'budapest',
+    cat: 'airport',
+    sk: 'Letisko Budapešť Ferenc Liszt (BUD)',
+    skSub: 'Diaľničná preprava pre až 8 cestujúcich s batožinou',
+    en: 'Budapest Ferenc Liszt Airport (BUD)',
+    enSub: 'Long-distance executive transfer up to 8 pax',
+    km: 290,
+    driveMin: 225,
+    safetyMin: 40,
+    timeLabel: '3 h 45 min'
+  },
+  {
+    key: 'bratislava',
+    cat: 'airport',
+    sk: 'Letisko Bratislava (BTS)',
+    skSub: 'Súkromná jazda po diaľnici bez prestupov',
+    en: 'Bratislava Airport (BTS)',
+    enSub: 'Direct private motorway transfer',
+    km: 345,
+    driveMin: 230,
+    safetyMin: 40,
+    timeLabel: '3 h 50 min'
+  },
+  {
+    key: 'vieden',
+    cat: 'airport',
+    sk: 'Letisko Viedeň Schwechat (VIE)',
+    skSub: 'Prvotriedny diaľkový transfer priamo pred odletovú halu',
+    en: 'Vienna International Airport (VIE)',
+    enSub: 'Executive departure-hall drop-off & pickup',
+    km: 410,
+    driveMin: 270,
+    safetyMin: 45,
+    timeLabel: '4 h 30 min'
+  },
+  {
+    key: 'svadba',
+    cat: 'event',
+    sk: 'Svadby, rodinné oslavy a nočný rozvoz hostí',
+    skSub: 'Čierny Hyundai Staria s vodičom a individuálnou pohotovosťou',
+    en: 'Weddings, Celebrations & Night Guest Shuttle',
+    enSub: 'Black Hyundai Staria with chauffeur & custom standby schedule',
+    km: 60,
+    driveMin: 60,
+    safetyMin: 15,
+    timeLabel: 'Podľa harmonogramu'
+  }
 ];
 
-const I18N = {
-  sk: {
-    'nav.services': 'Služby',
-    'nav.vehicle': 'Vozidlo',
-    'nav.routes': 'Trasy a ceny',
-    'nav.calc': 'Kalkulačka',
-    'nav.faq': 'FAQ',
-    'nav.book': 'Rezervovať',
-    'hero.eyebrow': 'Kežmarok · Vysoké Tatry · Letiská EÚ',
-    'hero.title': 'Prémiová preprava osôb v čiernom Hyundai Staria',
-    'hero.lead': 'Spoľahlivé transfery na letiská, reprezentatívny odvoz na svadby a oslavy, firemné jazdy aj výlety do Tatier. Priestor pre až 8 pasažierov + vodič s maximálnym komfortom a fixnou cenou vopred.',
-    'hero.ctaPrimary': 'Nezáväzná rezervácia',
-    'hero.ctaSecondary': 'Odhad ceny trasy',
-    'hero.badge1': '8 + 1 miest',
-    'hero.badge2': '24/7 po dohode',
-    'hero.badge3': 'Cena vopred bez prekvapení',
-    'spec.seatsVal': '8 + 1',
-    'spec.seats': 'Sedenie',
-    'spec.color': 'Farba',
-    'spec.bagsVal': '8–10 ks',
-    'spec.bags': 'Batožina',
-    'spec.ac': 'Klíma',
-    'metrics.m1': 'Priestranných miest s dostatkom miesta na nohy',
-    'metrics.m2': 'Súkromná jazda — bez zdieľania s cudzími',
-    'metrics.m3': 'Skoré ranné aj nočné odlety a návraty',
-    'metrics.m4': 'Skryté poplatky — cena sa potvrdí vopred',
-    'services.kicker': 'Služby',
-    'services.title': 'Preprava na každú príležitosť',
-    'services.sub': 'Či potrebujete stihnúť ranný let, odviezť svadobných hostí alebo zabezpečiť pohodlnú cestu pre firemný tím, sme pripravení.',
-    'services.s1.t': 'Letiskové transfery',
-    'services.s1.d': 'Priamy odvoz z Kežmarku a okolia na letiská Poprad-Tatry, Košice, Krakov, Bratislava, Viedeň či Budapešť. Sledujeme meškanie letu.',
-    'services.s2.t': 'Svadby a oslavy',
-    'services.s2.d': 'Reprezentatívny čierny Hyundai Staria pre mladomanželov, družbov a svadobných hostí. Rozvoz počas celej noci podľa dohody.',
-    'services.s3.t': 'Firemná preprava',
-    'services.s3.d': 'Profesionálne jazdy na konferencie, školenia, teambuildingy a stretnutia s klientmi. Možnosť vystavenia dokladu pre firmu.',
-    'services.s4.t': 'Výlety do Tatier',
-    'services.s4.d': 'Pohodlný presun na túry, lyžovačky a wellness: Tatranská Lomnica, Štrbské Pleso, Starý Smokovec, Jasná či Bachledka.',
-    'vehicle.kicker': 'Naše vozidlo',
-    'vehicle.title': 'Hyundai Staria — čierna metalíza, 8 + 1 miest',
-    'vehicle.desc': 'Moderné, tiché a výnimočne priestranné vozidlo s elegantným čiernym vzhľadom, ktoré pôsobí reprezentatívne na svadbe, firemnom stretnutí aj pri odvoze na letisko.',
-    'vehicle.f1': '<strong>Kapacita 8 pasažierov + vodič</strong> — pohodlné sedenie aj na dlhých trasách',
-    'vehicle.f2': '<strong>Veľký batožinový priestor</strong> — kufre, kočík alebo lyžiarska výstroj',
-    'vehicle.f3': '<strong>Viaczónová klimatizácia</strong> — príjemná teplota v každom rade',
-    'vehicle.f4': '<strong>Tónované sklá a USB nabíjanie</strong> — súkromie a nabité zariadenia po ceste',
-    'vehicle.f5': '<strong>Detská sedačka na požiadanie</strong> — bezpečná jazda pre celú rodinu',
-    'vehicle.layoutTitle': 'Rozloženie sedadiel (8 + 1)',
-    'vehicle.layoutNote': 'Presnú konfiguráciu sedadiel a miesta na batožinu prispôsobíme počtu osôb a typu cesty.',
-    'routes.kicker': 'Obľúbené trasy',
-    'routes.title': 'Orientačný cenník z Kežmarku',
-    'routes.sub': 'Ceny sú orientačné pre celé vozidlo (nie na osobu). Konečnú fixnú cenu vám vždy potvrdíme vopred podľa termínu a prípadného čakania.',
-    'routes.th1': 'Trasa (z Kežmarku)',
-    'routes.th2': 'Vzdialenosť',
-    'routes.th3': 'Čas jazdy',
-    'routes.th4': 'Orientačná cena (1 smer)',
-    'calc.kicker': 'Kalkulačka jazdy',
-    'calc.title': 'Rýchly odhad ceny za pár sekúnd',
-    'calc.sub': 'Vyberte si cieľovú destináciu alebo zadajte približnú vzdialenosť. Výsledok sa dá jedným kliknutím preniesť priamo do rezervácie.',
-    'calc.preset': 'Destinácia z Kežmarku',
-    'calc.distance': 'Vzdialenosť (km, 1 smer)',
-    'calc.tripType': 'Typ jazdy',
-    'calc.oneway': 'Jednosmerná',
-    'calc.roundtrip': 'Spiatočná',
-    'calc.passengers': 'Počet osôb (max 8)',
-    'calc.paxUnit': 'osôb',
-    'calc.estimateBadge': 'Orientačný odhad',
-    'calc.apply': 'Preniesť do rezervácie',
-    'calc.disclaimer': '* Uvedená suma je nezáväzný odhad. Konečnú cenu potvrdzujeme vopred telefonicky alebo e-mailom.',
-    'book.kicker': 'Rezervácia a dopyt',
-    'book.title': 'Napíšte nám termín a trasu',
-    'book.sub': 'Formulár pripraví kompletný prehľad vašej jazdy, ktorý si môžete ihneď poslať cez WhatsApp, e-mail alebo skopírovať.',
-    'contact.phoneLabel': 'Telefón / WhatsApp',
-    'contact.emailLabel': 'E-mail',
-    'contact.baseLabel': 'Základňa',
-    'contact.placeholderNote': 'Ukážkový údaj — upravíte v app.js',
-    'contact.areaNote': 'Výjazdy po celom Slovensku aj EÚ',
-    'form.name': 'Meno a priezvisko *',
-    'form.phone': 'Telefón *',
-    'form.from': 'Odkiaľ *',
-    'form.to': 'Kam *',
-    'form.date': 'Dátum a čas jazdy *',
-    'form.pax': 'Počet osôb',
-    'form.type': 'Typ služby',
-    'form.note': 'Poznámka (číslo letu, batožina, detská sedačka…)',
-    'form.submit': 'Pripraviť rezerváciu',
-    'faq.title': 'Časté otázky',
-    'faq.q1': 'Koľko osôb a batožiny sa zmestí do Hyundai Staria?',
-    'faq.a1': 'Vozidlo má kapacitu 8 pasažierov + vodič (8+1). Pri plnom obsadení ostáva pohodlné miesto na cestovné kufre, pri menšom počte osôb nie je problém ani s kočíkom alebo lyžiarskou výstrojou.',
-    'faq.q2': 'Je cena za osobu alebo za celé vozidlo?',
-    'faq.a2': 'Všetky ceny sú vždy za celé súkromné vozidlo vrátane vodiča — nikdy necestujete s cudzími ľuďmi.',
-    'faq.q3': 'Čo ak bude mať moje lietadlo meškanie?',
-    'faq.a3': 'Pri letiskových transferoch stačí uviesť číslo letu. Čas príletu sledujeme a príchod prispôsobíme bez zbytočného stresu.',
-    'faq.q4': 'Dá sa objednať rozvoz hostí na svadbu alebo oslavu počas celej noci?',
-    'faq.a4': 'Áno. Pri svadbách a oslavách si vieme vopred dohodnúť presný časový rozvrh alebo pohotovosť vozidla podľa vašich potrieb.',
-    'footer.copy': 'Súkromná preprava osôb · Hyundai Staria (čierna, 8+1 miest) · Kežmarok & EÚ'
+const CABIN_MODES = {
+  full: {
+    seats: [
+      { row: 0, col: 0, label: 'VODIČ', labelEn: 'DRIVER', kind: 'driver' },
+      { row: 0, col: 1, label: 'P1', labelEn: 'P1', kind: 'active' },
+      { row: 0, col: 2, label: 'P2', labelEn: 'P2', kind: 'active' },
+      { row: 1, col: 0, label: 'P3', labelEn: 'P3', kind: 'active' },
+      { row: 1, col: 1, label: 'P4', labelEn: 'P4', kind: 'active' },
+      { row: 1, col: 2, label: 'P5', labelEn: 'P5', kind: 'active' },
+      { row: 2, col: 0, label: 'P6', labelEn: 'P6', kind: 'active' },
+      { row: 2, col: 1, label: 'P7', labelEn: 'P7', kind: 'active' },
+      { row: 2, col: 2, label: 'P8', labelEn: 'P8', kind: 'active' }
+    ],
+    cargoSk: 'Batožina: 8 cestovných kufrov',
+    cargoEn: 'Luggage bay: 8 suitcases',
+    paxSk: '8 + vodič',
+    paxEn: '8 + driver',
+    bagsSk: '8 ks kufrov',
+    bagsEn: '8 suitcases',
+    bestSk: 'Letiská & svadby',
+    bestEn: 'Airports & weddings',
+    descSk: 'Všetkých 8 pasažierov má plnohodnotné sedadlo s opierkou hlavy, klimatizáciou a plnohodnotným batožinovým priestorom za 3. radom.',
+    descEn: 'All 8 passengers enjoy full-size seats with headrests, climate vents, and a dedicated luggage bay behind the third row.'
   },
-  en: {
-    'nav.services': 'Services',
-    'nav.vehicle': 'Vehicle',
-    'nav.routes': 'Routes & Rates',
-    'nav.calc': 'Estimator',
-    'nav.faq': 'FAQ',
-    'nav.book': 'Book Now',
-    'hero.eyebrow': 'Kežmarok · High Tatras · EU Airports',
-    'hero.title': 'Executive passenger transport in a black Hyundai Staria',
-    'hero.lead': 'Reliable airport transfers, weddings, celebrations, corporate rides, and High Tatras trips. Spacious seating for up to 8 passengers + driver with fixed upfront pricing.',
-    'hero.ctaPrimary': 'Request a Booking',
-    'hero.ctaSecondary': 'Estimate Price',
-    'hero.badge1': '8 + 1 seats',
-    'hero.badge2': '24/7 by arrangement',
-    'hero.badge3': 'Fixed price upfront',
-    'spec.seatsVal': '8 + 1',
-    'spec.seats': 'Seating',
-    'spec.color': 'Color',
-    'spec.bagsVal': '8–10 pcs',
-    'spec.bags': 'Luggage',
-    'spec.ac': 'Climate',
-    'metrics.m1': 'Spacious seats with generous legroom',
-    'metrics.m2': 'Private ride — never shared with strangers',
-    'metrics.m3': 'Early morning and late-night airport runs',
-    'metrics.m4': 'Hidden fees — confirmed upfront',
-    'services.kicker': 'Services',
-    'services.title': 'Transport for every occasion',
-    'services.sub': 'Whether you need to catch an early flight, shuttle wedding guests, or move a corporate team, we are ready.',
-    'services.s1.t': 'Airport Transfers',
-    'services.s1.d': 'Direct pickup from Kežmarok to Poprad-Tatry, Košice, Kraków, Bratislava, Vienna, or Budapest airports with flight delay monitoring.',
-    'services.s2.t': 'Weddings & Events',
-    'services.s2.d': 'Sleek black Hyundai Staria for couples, bridal parties, and guests. Flexible late-night shuttle schedule.',
-    'services.s3.t': 'Corporate Transport',
-    'services.s3.d': 'Professional rides to conferences, training sessions, team events, and client meetings. Business invoicing available.',
-    'services.s4.t': 'Tatra Trips',
-    'services.s4.d': 'Comfortable transfers for hiking, skiing, and wellness: Tatranská Lomnica, Štrbské Pleso, Starý Smokovec, Jasná, and more.',
-    'vehicle.kicker': 'Our Vehicle',
-    'vehicle.title': 'Hyundai Staria — Obsidian Black, 8 + 1 seats',
-    'vehicle.desc': 'Modern, quiet, and remarkably spacious van in black metallic finish — ideal for weddings, executive trips, and airport transfers.',
-    'vehicle.f1': '<strong>8 passengers + driver</strong> — generous comfort even on long routes',
-    'vehicle.f2': '<strong>Large luggage bay</strong> — suitcases, strollers, or ski gear',
-    'vehicle.f3': '<strong>Multi-zone climate control</strong> — comfort in every row',
-    'vehicle.f4': '<strong>Privacy glass & USB charging</strong> — relaxed, connected travel',
-    'vehicle.f5': '<strong>Child seat on request</strong> — safe travel for the whole family',
-    'vehicle.layoutTitle': 'Seating Layout (8 + 1)',
-    'vehicle.layoutNote': 'We adapt the exact seat and luggage configuration to your group size and trip.',
-    'routes.kicker': 'Popular Routes',
-    'routes.title': 'Indicative rates from Kežmarok',
-    'routes.sub': 'Prices are indicative for the entire private vehicle (not per person). Final fixed price is confirmed before departure.',
-    'routes.th1': 'Route (from Kežmarok)',
-    'routes.th2': 'Distance',
-    'routes.th3': 'Est. time',
-    'routes.th4': 'Indicative price (1 way)',
-    'calc.kicker': 'Fare Estimator',
-    'calc.title': 'Quick price estimate in seconds',
-    'calc.sub': 'Select a destination or enter a custom distance. Transfer the estimate directly into the booking form with one click.',
-    'calc.preset': 'Destination from Kežmarok',
-    'calc.distance': 'Distance (km, one way)',
-    'calc.tripType': 'Trip type',
-    'calc.oneway': 'One way',
-    'calc.roundtrip': 'Round trip',
-    'calc.passengers': 'Passengers (max 8)',
-    'calc.paxUnit': 'passengers',
-    'calc.estimateBadge': 'Indicative estimate',
-    'calc.apply': 'Copy to booking form',
-    'calc.disclaimer': '* Non-binding estimate. Final fixed price is confirmed by phone or email.',
-    'book.kicker': 'Booking Inquiry',
-    'book.title': 'Send us your date and route',
-    'book.sub': 'The form prepares a complete summary you can send immediately via WhatsApp, email, or copy.',
-    'contact.phoneLabel': 'Phone / WhatsApp',
-    'contact.emailLabel': 'Email',
-    'contact.baseLabel': 'Base',
-    'contact.placeholderNote': 'Placeholder — edit in app.js',
-    'contact.areaNote': 'Service across Slovakia & EU',
-    'form.name': 'Full name *',
-    'form.phone': 'Phone *',
-    'form.from': 'Pickup *',
-    'form.to': 'Destination *',
-    'form.date': 'Date & time *',
-    'form.pax': 'Passengers',
-    'form.type': 'Service type',
-    'form.note': 'Notes (flight number, luggage, child seat…)',
-    'form.submit': 'Prepare booking',
-    'faq.title': 'Frequently Asked Questions',
-    'faq.q1': 'How many passengers and bags fit in the Hyundai Staria?',
-    'faq.a1': 'Up to 8 passengers plus driver (8+1), with comfortable luggage space for suitcases, strollers, or ski gear.',
-    'faq.q2': 'Is the price per person or per vehicle?',
-    'faq.a2': 'All rates are for the entire private vehicle including driver — never shared with strangers.',
-    'faq.q3': 'What if my flight is delayed?',
-    'faq.a3': 'Simply include your flight number when booking. We track arrivals and adjust pickup times accordingly.',
-    'faq.q4': 'Can you provide late-night shuttles for weddings or parties?',
-    'faq.a4': 'Yes. We can arrange scheduled returns or standby availability throughout the night.',
-    'footer.copy': 'Private passenger transport · Hyundai Staria (Black, 8+1 seats) · Kežmarok & EU'
+  ski: {
+    seats: [
+      { row: 0, col: 0, label: 'VODIČ', labelEn: 'DRIVER', kind: 'driver' },
+      { row: 0, col: 1, label: '—', labelEn: '—', kind: 'muted' },
+      { row: 0, col: 2, label: 'P1', labelEn: 'P1', kind: 'active' },
+      { row: 1, col: 0, label: 'P2', labelEn: 'P2', kind: 'active' },
+      { row: 1, col: 1, label: 'P3', labelEn: 'P3', kind: 'active' },
+      { row: 1, col: 2, label: 'P4', labelEn: 'P4', kind: 'active' },
+      { row: 2, col: 0, label: 'P5', labelEn: 'P5', kind: 'active' },
+      { row: 2, col: 1, label: 'P6', labelEn: 'P6', kind: 'active' },
+      { row: 2, col: 2, label: 'LYŽE', labelEn: 'SKIS', kind: 'cargo' }
+    ],
+    cargoSk: 'XXL kufor: kufre + lyže / kočíky',
+    cargoEn: 'XXL cargo: bags + skis / strollers',
+    paxSk: '6 + vodič',
+    paxEn: '6 + driver',
+    bagsSk: 'XXL + lyže',
+    bagsEn: 'XXL + skis',
+    bestSk: 'Tatry & rodiny',
+    bestEn: 'Tatras & ski trips',
+    descSk: 'Ideálna konfigurácia pre zimné lyžovačky v Tatrách alebo rodiny s detskými kočíkmi a nadrozmernou športovou batožinou.',
+    descEn: 'Ideal setup for High Tatras ski trips or families traveling with strollers, snowboards, and oversized gear.'
+  },
+  vip: {
+    seats: [
+      { row: 0, col: 0, label: 'VODIČ', labelEn: 'DRIVER', kind: 'driver' },
+      { row: 0, col: 1, label: '—', labelEn: '—', kind: 'muted' },
+      { row: 0, col: 2, label: '—', labelEn: '—', kind: 'muted' },
+      { row: 1, col: 0, label: 'VIP 1', labelEn: 'VIP 1', kind: 'active' },
+      { row: 1, col: 1, label: '—', labelEn: '—', kind: 'muted' },
+      { row: 1, col: 2, label: 'VIP 2', labelEn: 'VIP 2', kind: 'active' },
+      { row: 2, col: 0, label: 'VIP 3', labelEn: 'VIP 3', kind: 'active' },
+      { row: 2, col: 1, label: '—', labelEn: '—', kind: 'muted' },
+      { row: 2, col: 2, label: 'VIP 4', labelEn: 'VIP 4', kind: 'active' }
+    ],
+    cargoSk: 'Batožina + salónikový komfort',
+    cargoEn: 'Executive legroom & luggage bay',
+    paxSk: '4 + vodič',
+    paxEn: '4 + driver',
+    bagsSk: '8–10 ks',
+    bagsEn: '8–10 pcs',
+    bestSk: 'Mladomanželia & VIP',
+    bestEn: 'Newlyweds & VIP',
+    descSk: 'Voľné stredové miesta a oddelený predný rad poskytujú maximálne súkromie pre mladomanželov, manažérov a dlhé cesty do Viedne či Budapešti.',
+    descEn: 'Open middle consoles and separated front seating deliver limousine-grade privacy for newlyweds and corporate executives.'
   }
 };
 
-let currentLang = 'sk';
+const PHOTO_CAPTIONS = {
+  hero: {
+    sk: 'Hyundai Staria Obsidian Black (8+1) — Základňa Kežmarok & Vysoké Tatry',
+    en: 'Hyundai Staria Obsidian Black (8+1) — Kežmarok & High Tatras'
+  },
+  interior: {
+    sk: 'Priestranná kožená kabína Hyundai Staria (8 pasažierov + vodič)',
+    en: 'Spacious leather 8+1 passenger cabin of the Hyundai Staria'
+  },
+  occasions: {
+    sk: 'Reprezentatívne pristavenie na svadby, rodinné oslavy a VIP podujatia',
+    en: 'Executive arrival for weddings, celebrations, and VIP occasions'
+  }
+};
 
-function applyLanguage(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  const dict = I18N[lang];
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key]) {
-      if (dict[key].includes('<strong>')) {
-        el.innerHTML = dict[key];
-      } else {
-        el.textContent = dict[key];
-      }
+const I18N = {
+  sk: {
+    'a11y.skip': 'Preskočiť na hlavný obsah',
+    'common.dohodou': 'Cena dohodou',
+    'common.priceByAgreement': 'Cena prepravy: Dohodou',
+    'topbar.avail': 'Nonstop rezervácie 24/7 · Základňa Kežmarok & Vysoké Tatry',
+    'topbar.pricing': 'CENA DOHODOU',
+    'brand.sub': 'Executive Transfer · 8+1',
+    'nav.services': 'Služby',
+    'nav.vehicle': 'Hyundai Staria',
+    'nav.routes': 'Trasy',
+    'nav.planner': 'Plánovač odchodu',
+    'nav.blog': 'Blog',
+    'nav.faq': 'FAQ',
+    'nav.book': 'Nezáväzný dopyt',
+    'hero.eyebrow': 'Súkromná preprava Kežmarok · Tatry · Letiská EÚ',
+    'hero.titleMain': 'Reprezentatívna preprava v čiernom',
+    'hero.lead': 'Spoľahlivý odvoz z Kežmarku a okolia na medzinárodné letiská, svadby, rodinné oslavy, firemné podujatia a výlety do Tatier. Súkromné vozidlo v čiernej metalíze pre až 8 pasažierov s osobným vodičom a férovou cenou dohodou.',
+    'hero.ctaPrimary': 'Vyžiadať cenu dohodou',
+    'hero.ctaSecondary': 'Plánovač odletu z Kežmarku',
+    'hero.kpi1Label': 'Kapacita vozidla',
+    'hero.kpi2Label': 'Farba & prevedenie',
+    'hero.kpi2Val': 'Čierna metalíza',
+    'hero.kpi3Label': 'Cenové podmienky',
+    'hero.kpi3Val': 'Cena dohodou',
+    'hero.captionTitle': 'Obsidian Black · 8 pasažierov + vodič',
+    'gal.t1': '01 · Exteriér Tatry',
+    'gal.t2': '02 · Interiér 8+1',
+    'gal.t3': '03 · Svadby & oslavy',
+    'dc.tabAirport': 'Letiskový transfer',
+    'dc.tabWedding': 'Svadba & oslava',
+    'dc.tabVip': 'Firemná jazda & Tatry',
+    'qb.from': 'Miesto vyzdvihnutia',
+    'qb.to': 'Cieľ alebo príležitosť',
+    'qb.pax': 'Počet pasažierov',
+    'qb.submit': 'Naplánovať & dopytovať',
+    'services.kicker': 'Služby prepravy',
+    'services.title': 'Letiská, svadby, oslavy aj firemná klientela',
+    'services.sub': 'Každá jazda je 100 % súkromná — vozidlo rezervujeme výhradne pre vašu skupinu. Cena sa stanovuje vždy férovo a individuálne dohodou podľa trasy a harmonogramu.',
+    'services.weddingTag': 'Svadby & oslavy',
+    'services.s2.t': 'Svadobný odvoz a nočný rozvoz hostí',
+    'services.s2.d': 'Elegantná čierna metalíza Hyundai Staria vynikne pred kostolom, kaštieľom aj moderným hotelom. Zabezpečíme reprezentatívny presun mladomanželov, družbov a bezpečný rozvoz svadobných hostí domov až do ranných hodín.',
+    'services.s2.b1': 'Dokonale vyleštené čierne vozidlo pripravené na fotenie',
+    'services.s2.b2': 'Individuálna hodinová pohotovosť počas celej noci',
+    'services.s2.b3': 'Až 8 hostí naraz v jednom priestrannom aute',
+    'services.s2.cta': 'Dohodnúť svadbu alebo oslavu',
+    'services.s1.t': 'Letiskové transfery (SR & EÚ)',
+    'services.s1.d': 'Priamy odvoz z Kežmarku na letiská Poprad-Tatry, Košice, Krakov, Viedeň, Bratislava a Budapešť. Sledujeme číslo letu online — pri meškaní príletu prispôsobíme vyzdvihnutie.',
+    'services.s3.t': 'Firemná a hotelová VIP preprava',
+    'services.s3.d': 'Reprezentatívny transfer pre obchodných partnerov, manažérov, konferencie a teambuildingy v Tatrách. Samozrejmosťou je diskrétnosť, dochvíľnosť a fakturácia pre firmy.',
+    'services.s4.t': 'Tatry, lyžovačky a rodinné výlety',
+    'services.s4.d': 'Pohodlný odvoz do Tatranskej Lomnice, Starého Smokovca, na Štrbské Pleso, do Bachledky, Pienin či Zakopaného — vrátane lyží, snowboardov a detských kočíkov.',
+    'vehicle.kicker': 'Flotila · Vlajková loď',
+    'vehicle.desc': 'Moderná aerodynamická silueta v čiernej farbe, panoramatické tónované okná a nadštandardný vnútorný priestor pre 8 pasažierov + vodiča.',
+    'vehicle.photoCap': 'Klimatizovaná kabína s elektrickými posuvnými dverami z oboch strán',
+    'am.acTitle': '3-zónová klimatizácia',
+    'am.acDesc': 'Samostatné stropné výduchy pre každý rad sedadiel',
+    'am.usbTitle': 'USB nabíjanie v každom rade',
+    'am.usbDesc': 'Nabité telefóny a tablety aj na dlhých trasách',
+    'am.glassTitle': 'Tónované panoramatické sklá',
+    'am.glassDesc': 'Diskrétne súkromie pre VIP hostí aj rodiny',
+    'am.safeTitle': 'ISOFIX & asistenčné systémy',
+    'am.safeDesc': 'Detská autosedačka pripravená na požiadanie',
+    'cabin.kicker': 'Interaktívny pôdorys',
+    'cabin.title': 'Konfigurácia sedadiel 8 + 1',
+    'cabin.modeFull': '8 + 1 Plná kapacita',
+    'cabin.modeSki': '6 + 1 XXL Batožina / Lyže',
+    'cabin.modeVip': '4 + 1 Svadba & VIP',
+    'cabin.statPax': 'Obsadenie',
+    'cabin.statBags': 'Batožina',
+    'cabin.statBest': 'Využitie',
+    'routes.kicker': 'Prehľad spojení z Kežmarku',
+    'routes.title': 'Najčastejšie trasy a príležitosti',
+    'routes.sub': 'Každú jazdu naceníme <strong>individuálne dohodou</strong> podľa presného miesta nástupu, času, počtu pasažierov a prípadného čakania — férovú konečnú sumu poznáte vždy vopred.',
+    'routes.fAll': 'Všetky trasy',
+    'routes.fAirport': 'Letiská EÚ',
+    'routes.fTatry': 'Tatry & región',
+    'routes.fEvent': 'Svadby & oslavy',
+    'routes.th1': 'Destinácia / Služba',
+    'routes.th2': 'Vzdialenosť',
+    'routes.th3': 'Čas jazdy',
+    'routes.th4': 'Kapacita',
+    'routes.th5': 'Cena prepravy',
+    'plan.kicker': 'Inteligentný plánovač cesty',
+    'plan.title': 'Kedy vyraziť z Kežmarku na letisko alebo akciu?',
+    'plan.sub': 'Zadajte cieľové letisko a čas vášho odletu (alebo začiatku svadby). Plánovač vypočíta odporúčaný čas pristavenia vozidla vrátane cestovnej a letiskovej rezervy a pripraví podklad pre individuálnu cenu dohodou.',
+    'plan.routeLabel': 'Cieľová destinácia z Kežmarku',
+    'plan.timeLabel': 'Čas odletu / začiatku akcie',
+    'plan.bufferLabel': 'Rezerva na letisku / mieste',
+    'plan.buf120': '2 hod. pred odletom (štandard)',
+    'plan.buf150': '2,5 hod. (podaná batožina / rodina)',
+    'plan.buf180': '3 hod. (diaľkový let mimo EÚ)',
+    'plan.buf30': '30 min. (svadba / oslava / stretnutie)',
+    'plan.kmLabel': 'Vzdialenosť (km, 1 smer)',
+    'plan.modeLabel': 'Režim prepravy',
+    'plan.oneway': 'Jednosmerný odvoz',
+    'plan.roundtrip': 'Spiatočný transfer (odvoz + návrat)',
+    'plan.standby': 'S čakaním / nočným rozvozom hostí',
+    'plan.paxLabel': 'Počet pasažierov v Hyundai Staria',
+    'plan.pickupHeading': 'Odporúčaný odchod z Kežmarku',
+    'plan.driveTimeLabel': 'Čistý čas jazdy + rezerva',
+    'plan.vehicleLabel': 'Vozidlo & obsadenie',
+    'plan.priceRowLabel': 'Kalkulácia ceny',
+    'plan.priceRowVal': 'Dohodou (ponuka na mieru)',
+    'plan.applyBtn': 'Vyžiadať cenovú ponuku na túto trasu',
+    'plan.disclaimer': 'Čas odchodu a konečnú cenu dohodou vždy spoločne doladíme podľa aktuálnej premávky, hraničných priechodov a vašich požiadaviek.',
+    'std.kicker': 'Garancie kvality',
+    'std.title': 'Štandard, na ktorý sa môžete spoľahnúť',
+    'std.sub': 'Pri medzinárodnom odlete, svadobnom obrade alebo príchode obchodného partnera rozhoduje dochvíľnosť, čistota a osobný prístup.',
+    'std.c1.t': 'Monitoring letov v reálnom čase',
+    'std.c1.d': 'Sledujeme prílety na letiskách Poprad, Košice, Krakov, Viedeň aj Budapešť. Ak má spoj meškanie, automaticky prispôsobíme čas vyzdvihnutia.',
+    'std.c2.t': 'Férová cena dohodou vopred',
+    'std.c2.d': 'Žiadny bežiaci taxameter v kolóne ani nejasné príplatky. Konečnú sumu si vždy odsúhlasíme vopred pri potvrdení jazdy.',
+    'std.c3.t': 'Reprezentatívny čierny vzhľad',
+    'std.c3.d': 'Čierny Hyundai Staria prechádza pred každou jazdou dôkladnou prípravou interiéru aj exteriéru — pripravený na svadby aj VIP klientov.',
+    'std.c4.t': 'Skúsený vodič zo Spiša',
+    'std.c4.d': 'Výborná znalosť Kežmarku, Vysokých Tatier, poľských letísk aj horských ciest v zimnej lyžiarskej sezóne.',
+    'blog.kicker': 'Magazín & Tipy na cesty',
+    'blog.title': 'Praktický blog o preprave z Kežmarku a Tatier',
+    'blog.sub': 'Prečítajte si užitočné rady, kedy vyraziť na letisko Krakov či Viedeň, ako naplánovať svadobný rozvoz hostí a kam vyraziť s partiou v 8+1 Hyundai Staria.',
+    'blog.allBtn': 'Otvoriť celý blog (4 články) →',
+    'book.kicker': 'Dispečing & Dopyt',
+    'book.title': 'Vyžiadajte si nezáväznú ponuku',
+    'book.sub': 'Pošlite nám dátum, trasu a počet pasažierov — pripravíme vám presnú cenu dohodou na mieru a obratom potvrdíme dostupnosť čierneho Hyundai Staria.',
+    'book.step1.t': 'Zadáte trasu a termín',
+    'book.step1.d': 'Uvediete miesto vyzdvihnutia, cieľ, počet osôb a typ príležitosti.',
+    'book.step2.t': 'Navrhneme cenu dohodou',
+    'book.step2.d': 'Ozveme sa vám s jasnou ponukou bez skrytých poplatkov.',
+    'book.step3.t': 'Pristavenie presne na adresu',
+    'book.step3.d': 'Čierny Hyundai Staria 8+1 vás vyzdvihne v dohodnutom čase.',
+    'contact.phoneLabel': 'Nonstop Telefón / WhatsApp',
+    'contact.emailLabel': 'E-mailová objednávka',
+    'contact.placeholderNote': 'Ukážkový kontakt — upravíte v SITE_CONFIG (app.js)',
+    'contact.areaNote': 'Kežmarok · Poprad · Vysoké Tatry · Celá EÚ',
+    'form.heading': 'Dopyt na prepravu (8+1)',
+    'form.name': 'Meno a priezvisko *',
+    'form.phone': 'Telefónny kontakt *',
+    'form.from': 'Miesto nástupu *',
+    'form.to': 'Cieľová destinácia *',
+    'form.date': 'Dátum a čas vyzdvihnutia *',
+    'form.pax': 'Počet pasažierov (max 8)',
+    'form.type': 'Príležitosť / typ služby',
+    'form.childSeat': 'Potrebujeme pripraviť detskú autosedačku ISOFIX',
+    'form.note': 'Doplňujúce informácie (spiatočný odvoz, batožina, harmonogram svadby…)',
+    'form.submit': 'Pripraviť dopyt (Cena dohodou)',
+    'faq.title': 'Často kladené otázky',
+    'faq.q1': 'Ako sa určuje cena prepravy?',
+    'faq.a1': 'Cena je vždy stanovená individuálne dohodou pred jazdou podľa konkrétnej trasy, dĺžky čakania alebo nočnej pohotovosti (napr. pri svadbách) a termínu. Pred potvrdením rezervácie vždy poznáte konečnú dohodnutú sumu za celé vozidlo.',
+    'faq.q2': 'Koľko osôb a batožiny odvezie čierny Hyundai Staria?',
+    'faq.a2': 'Vozidlo má konfiguráciu 8 + 1 (8 pasažierov + vodič). Aj pri plnom obsadení 8 osobami pojme batožinový priestor štandardné cestovné kufre na letisko. Pri menšom počte osôb bez problémov odvezieme aj lyže, snowboardy či detské kočíky.',
+    'faq.q3': 'Čo sa stane, ak má naše lietadlo pri návrate meškanie?',
+    'faq.a3': 'Pri objednávke stačí uviesť číslo letu. Prílet sledujeme online a čas príchodu vodiča na letisko prispôsobíme skutočnému pristátiu lietadla.',
+    'faq.q4': 'Ako prebieha odvoz na svadbe alebo rodinnej oslave?',
+    'faq.a4': 'Čierny Hyundai Staria pristavíme na dohodnuté časy (obrad, fotenie, presun hostí) alebo zostáva k dispozícii ako nočný svadobný rozvoz, ktorý bezpečne rozvezie hostí po Kežmarku a okolí. Cena za svadobný režim je vždy vopred dohodou.',
+    'faq.q5': 'Viete vystaviť faktúru pre firmu a pripraviť detskú autosedačku?',
+    'faq.a5': 'Áno, pre firmy vystavujeme riadny účtovný doklad a detskú autosedačku s uchytením ISOFIX pripravíme na požiadanie.',
+    'footer.copy': 'Prémiová súkromná preprava osôb z Kežmarku a Vysokých Tatier na letiská, svadby, oslavy a firemné podujatia po celom Slovensku a EÚ.',
+    'footer.navTitle': 'Navigácia & Blog',
+    'footer.airportsTitle': 'Obsluhované destinácie',
+    'footer.base': 'Základňa: Kežmarok, Prešovský kraj, Slovensko',
+    'dock.call': 'Zavolať',
+    'dock.book': 'Dopyt'
+  },
+  en: {
+    'a11y.skip': 'Skip to main content',
+    'common.dohodou': 'By agreement',
+    'common.priceByAgreement': 'Pricing: By agreement',
+    'topbar.avail': '24/7 Reservations · Based in Kežmarok & High Tatras',
+    'topbar.pricing': 'PRICE BY AGREEMENT',
+    'brand.sub': 'Executive Transfer · 8+1',
+    'nav.services': 'Services',
+    'nav.vehicle': 'Hyundai Staria',
+    'nav.routes': 'Routes',
+    'nav.planner': 'Departure Planner',
+    'nav.blog': 'Blog',
+    'nav.faq': 'FAQ',
+    'nav.book': 'Request a Quote',
+    'hero.eyebrow': 'Private Chauffeur Kežmarok · High Tatras · EU Airports',
+    'hero.titleMain': 'Executive passenger transport in an obsidian-black',
+    'hero.lead': 'Dependable door-to-door transfers from Kežmarok and the High Tatras to international airports, weddings, celebrations, corporate events, and mountain resorts. Private 8-passenger van with tailored pricing by agreement.',
+    'hero.ctaPrimary': 'Request a Tailored Quote',
+    'hero.ctaSecondary': 'Flight Departure Planner',
+    'hero.kpi1Label': 'Seating capacity',
+    'hero.kpi2Label': 'Exterior finish',
+    'hero.kpi2Val': 'Obsidian Black',
+    'hero.kpi3Label': 'Pricing terms',
+    'hero.kpi3Val': 'By agreement',
+    'hero.captionTitle': 'Obsidian Black · 8 passengers + driver',
+    'gal.t1': '01 · Tatras Exterior',
+    'gal.t2': '02 · 8+1 Interior',
+    'gal.t3': '03 · Weddings & Events',
+    'dc.tabAirport': 'Airport Transfer',
+    'dc.tabWedding': 'Wedding & Event',
+    'dc.tabVip': 'Corporate & Tatras',
+    'qb.from': 'Pickup location',
+    'qb.to': 'Destination or event',
+    'qb.pax': 'Passengers',
+    'qb.submit': 'Plan & Request Quote',
+    'services.kicker': 'Chauffeur Services',
+    'services.title': 'Airports, weddings, celebrations & corporate travel',
+    'services.sub': 'Every journey is 100% private — exclusively reserved for your group. Pricing is tailored fairly by agreement based on route and schedule.',
+    'services.weddingTag': 'Weddings & Events',
+    'services.s2.t': 'Wedding chauffeur & all-night guest shuttle',
+    'services.s2.d': 'Our spotless obsidian-black Hyundai Staria looks distinguished at historic chateaus, churches, and hotels. Ideal for bridal parties and safe late-night guest shuttles around Kežmarok.',
+    'services.s2.b1': 'Immaculately detailed black metallic finish',
+    'services.s2.b2': 'Custom all-night hourly standby schedules',
+    'services.s2.b3': 'Up to 8 guests traveling comfortably together',
+    'services.s2.cta': 'Arrange Wedding or Event',
+    'services.s1.t': 'Airport Transfers (SK & EU)',
+    'services.s1.d': 'Direct private rides from Kežmarok to Poprad-Tatry, Košice, Kraków, Vienna, Bratislava, and Budapest airports with live flight tracking.',
+    'services.s3.t': 'Corporate & Hotel VIP Transport',
+    'services.s3.d': 'Discreet, punctual transfers for executives, partners, conferences, and Tatra retreats. Company invoicing available.',
+    'services.s4.t': 'High Tatras, Ski & Private Tours',
+    'services.s4.d': 'Spacious transfers to Tatranská Lomnica, Štrbské Pleso, Starý Smokovec, Bachledka, Pieniny, or Zakopane — skis and strollers welcome.',
+    'vehicle.kicker': 'Fleet · Flagship Vehicle',
+    'vehicle.desc': 'Aerodynamic black metallic silhouette, dark privacy panoramic glass, and generous cabin comfort for 8 passengers + driver.',
+    'vehicle.photoCap': 'Climate-controlled cabin with dual power sliding doors',
+    'am.acTitle': '3-Zone Climate Control',
+    'am.acDesc': 'Dedicated overhead vents for every seating row',
+    'am.usbTitle': 'USB Charging in Every Row',
+    'am.usbDesc': 'Keep phones and tablets powered throughout the ride',
+    'am.glassTitle': 'Tinted Panoramic Windows',
+    'am.glassDesc': 'Discreet privacy for VIP guests and families',
+    'am.safeTitle': 'ISOFIX & Active Safety',
+    'am.safeDesc': 'Child seat prepared upon request',
+    'cabin.kicker': 'Interactive Blueprint',
+    'cabin.title': '8 + 1 Seating Configuration',
+    'cabin.modeFull': '8 + 1 Full Capacity',
+    'cabin.modeSki': '6 + 1 XXL Cargo / Skis',
+    'cabin.modeVip': '4 + 1 Wedding & VIP',
+    'cabin.statPax': 'Seating',
+    'cabin.statBags': 'Luggage',
+    'cabin.statBest': 'Best for',
+    'routes.kicker': 'Connections from Kežmarok',
+    'routes.title': 'Most frequent routes & occasions',
+    'routes.sub': 'Every journey is quoted <strong>individually by agreement</strong> according to pickup address, schedule, passenger count, and standby requirements.',
+    'routes.fAll': 'All Routes',
+    'routes.fAirport': 'EU Airports',
+    'routes.fTatry': 'Tatras & Region',
+    'routes.fEvent': 'Weddings & Events',
+    'routes.th1': 'Destination / Service',
+    'routes.th2': 'Distance',
+    'routes.th3': 'Drive Time',
+    'routes.th4': 'Capacity',
+    'routes.th5': 'Fare Terms',
+    'plan.kicker': 'Smart Trip Planner',
+    'plan.title': 'When should you depart from Kežmarok?',
+    'plan.sub': 'Select your airport and flight departure time (or wedding start). The planner calculates your recommended Kežmarok pickup time including road and terminal buffers, ready for a tailored quote.',
+    'plan.routeLabel': 'Destination from Kežmarok',
+    'plan.timeLabel': 'Flight departure / event time',
+    'plan.bufferLabel': 'Airport / venue arrival buffer',
+    'plan.buf120': '2 hrs before flight (standard)',
+    'plan.buf150': '2.5 hrs (checked bags / family)',
+    'plan.buf180': '3 hrs (long-haul flight)',
+    'plan.buf30': '30 min (wedding / celebration / meeting)',
+    'plan.kmLabel': 'Distance (km, one way)',
+    'plan.modeLabel': 'Transfer mode',
+    'plan.oneway': 'One-way transfer',
+    'plan.roundtrip': 'Round-trip transfer (outbound + return)',
+    'plan.standby': 'With waiting / night guest shuttle',
+    'plan.paxLabel': 'Passengers in Hyundai Staria',
+    'plan.pickupHeading': 'Recommended Kežmarok pickup',
+    'plan.driveTimeLabel': 'Drive time + road buffer',
+    'plan.vehicleLabel': 'Vehicle & group',
+    'plan.priceRowLabel': 'Pricing',
+    'plan.priceRowVal': 'By agreement (custom quote)',
+    'plan.applyBtn': 'Request a Quote for This Itinerary',
+    'plan.disclaimer': 'Exact pickup timing and final agreed price are confirmed personally with you prior to departure.',
+    'std.kicker': 'Quality Guarantees',
+    'std.title': 'Service standards you can rely on',
+    'std.sub': 'For international flights, weddings, and VIP arrivals, punctuality, cleanliness, and clarity come first.',
+    'std.c1.t': 'Real-Time Flight Monitoring',
+    'std.c1.d': 'We track arrivals across Poprad, Košice, Kraków, Vienna, and Budapest airports and adjust pickup timing automatically.',
+    'std.c2.t': 'Fair Price Agreed Upfront',
+    'std.c2.d': 'No running taximeter in traffic and no surprise surcharges. You approve the agreed total before booking.',
+    'std.c3.t': 'Immaculate Black Presentation',
+    'std.c3.d': 'Our black Hyundai Staria is detailed inside and out before every trip — ready for weddings and executive guests.',
+    'std.c4.t': 'Experienced Local Chauffeur',
+    'std.c4.d': 'Thorough knowledge of Kežmarok, High Tatras mountain passes, and EU airport corridors.',
+    'blog.kicker': 'Magazine & Travel Guides',
+    'blog.title': 'Practical guides for travel from Kežmarok & Tatras',
+    'blog.sub': 'Read practical advice on planning Kraków or Vienna airport departures, organizing wedding guest shuttles, and group day trips.',
+    'blog.allBtn': 'View all blog articles (4) →',
+    'book.kicker': 'Dispatch & Quote Request',
+    'book.title': 'Request a tailored price quote',
+    'book.sub': 'Share your date, route, and passenger count — we will reply promptly with an agreed fixed price and vehicle confirmation.',
+    'book.step1.t': 'Submit your route & date',
+    'book.step1.d': 'Tell us pickup address, destination, group size, and occasion.',
+    'book.step2.t': 'Receive tailored quote by agreement',
+    'book.step2.d': 'We propose a clear total price with zero hidden extras.',
+    'book.step3.t': 'Punctual doorstep pickup',
+    'book.step3.d': 'Your black Hyundai Staria 8+1 arrives right on schedule.',
+    'contact.phoneLabel': '24/7 Phone / WhatsApp',
+    'contact.emailLabel': 'Email Dispatch',
+    'contact.placeholderNote': 'Sample contact — edit in SITE_CONFIG (app.js)',
+    'contact.areaNote': 'Kežmarok · Poprad · High Tatras · EU-wide',
+    'form.heading': 'Transport Quote Request (8+1)',
+    'form.name': 'Full name *',
+    'form.phone': 'Phone number *',
+    'form.from': 'Pickup address *',
+    'form.to': 'Destination *',
+    'form.date': 'Pickup date & time *',
+    'form.pax': 'Passengers (max 8)',
+    'form.type': 'Occasion / service type',
+    'form.childSeat': 'Please include an ISOFIX child seat',
+    'form.note': 'Additional details (return transfer, luggage, wedding schedule…)',
+    'form.submit': 'Prepare Quote Request (Price by agreement)',
+    'faq.title': 'Frequently Asked Questions',
+    'faq.q1': 'How is the transport price determined?',
+    'faq.a1': 'Every trip is priced individually by agreement in advance according to the exact route, standby or night shuttle schedule, and date. You always know and approve the agreed total for the entire vehicle upfront.',
+    'faq.q2': 'How many passengers and suitcases fit in the black Hyundai Staria?',
+    'faq.a2': 'Up to 8 passengers plus driver (8+1), with a full rear luggage bay for airport suitcases, skis, snowboards, or strollers.',
+    'faq.q3': 'What happens if our return flight is delayed?',
+    'faq.a3': 'Include your flight number when booking. We track arrivals online and adjust pickup timing to match actual landing.',
+    'faq.q4': 'How does wedding or celebration shuttle service work?',
+    'faq.a4': 'We provide ceremony transfers or all-night standby shuttles taking guests safely home around Kežmarok, priced fairly by agreement.',
+    'faq.q5': 'Do you offer company invoices and ISOFIX child seats?',
+    'faq.a5': 'Yes, company invoices are issued on request and ISOFIX child seats are prepared upon request.',
+    'footer.copy': 'Executive private passenger transport from Kežmarok and the High Tatras for airports, weddings, celebrations, and corporate travel across Slovakia & the EU.',
+    'footer.navTitle': 'Navigation & Blog',
+    'footer.airportsTitle': 'Served Destinations',
+    'footer.base': 'Base: Kežmarok, Slovakia',
+    'dock.call': 'Call',
+    'dock.book': 'Quote'
+  }
+};
+
+let currentLang = localStorage.getItem('staria_lang') === 'en' ? 'en' : 'sk';
+let currentCabinMode = 'full';
+let currentRouteFilter = 'all';
+
+function showToast(msg) {
+  const box = document.getElementById('toastBox');
+  if (!box) return;
+  box.textContent = msg;
+  box.classList.add('visible');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => box.classList.remove('visible'), 3200);
+}
+
+function renderCabinSvg(modeKey) {
+  currentCabinMode = modeKey;
+  const mode = CABIN_MODES[modeKey] || CABIN_MODES.full;
+  const group = document.getElementById('cabinSeatsGroup');
+  if (!group) return;
+
+  const colX = [66, 146, 226];
+  const rowY = [122, 202, 282];
+  let html = '';
+
+  mode.seats.forEach((s) => {
+    const x = colX[s.col];
+    const y = rowY[s.row];
+    let fill = '#161C29';
+    let stroke = '#384156';
+    let textFill = '#F8FAFC';
+
+    if (s.kind === 'driver') {
+      fill = 'rgba(214, 178, 110, 0.18)';
+      stroke = '#D6B26E';
+      textFill = '#EFD6A2';
+    } else if (s.kind === 'active') {
+      fill = '#1D2537';
+      stroke = 'rgba(239, 214, 162, 0.58)';
+      textFill = '#F8FAFC';
+    } else if (s.kind === 'cargo') {
+      fill = 'rgba(52, 211, 153, 0.13)';
+      stroke = '#34D399';
+      textFill = '#A7F3D0';
+    } else {
+      fill = '#0E121A';
+      stroke = 'rgba(255, 255, 255, 0.1)';
+      textFill = '#647087';
     }
+
+    const label = currentLang === 'sk' ? s.label : s.labelEn;
+    html += `
+      <g>
+        <rect x="${x}" y="${y}" width="68" height="58" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+        <rect x="${x + 12}" y="${y + 6}" width="44" height="9" rx="4" fill="${stroke}" fill-opacity="0.35"/>
+        <text x="${x + 34}" y="${y + 38}" text-anchor="middle" fill="${textFill}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">${label}</text>
+      </g>
+    `;
   });
-  document.getElementById('langToggle').textContent = lang === 'sk' ? 'EN' : 'SK';
-  renderRoutes();
-  updateCalculator();
+
+  const cargoLabel = currentLang === 'sk' ? mode.cargoSk : mode.cargoEn;
+  html += `
+    <g>
+      <rect x="66" y="354" width="228" height="48" rx="12" fill="rgba(214, 178, 110, 0.09)" stroke="rgba(214, 178, 110, 0.42)" stroke-dasharray="5 4" stroke-width="1.4"/>
+      <text x="180" y="382" text-anchor="middle" fill="#EFD6A2" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">${cargoLabel}</text>
+    </g>
+  `;
+
+  group.innerHTML = html;
+
+  document.getElementById('cabinStatPaxVal').textContent = currentLang === 'sk' ? mode.paxSk : mode.paxEn;
+  document.getElementById('cabinStatBagsVal').textContent = currentLang === 'sk' ? mode.bagsSk : mode.bagsEn;
+  document.getElementById('cabinStatBestVal').textContent = currentLang === 'sk' ? mode.bestSk : mode.bestEn;
+  document.getElementById('cabinModeDesc').textContent = currentLang === 'sk' ? mode.descSk : mode.descEn;
 }
 
 function renderRoutes() {
   const tbody = document.getElementById('routesBody');
-  const btnText = currentLang === 'sk' ? 'Rezervovať' : 'Book';
-  tbody.innerHTML = ROUTES.map((r) => `
-    <tr>
-      <td><strong>${currentLang === 'sk' ? r.sk : r.en}</strong></td>
-      <td>${r.km} km</td>
-      <td>${r.time}</td>
-      <td class="price-cell">od ${r.price} €</td>
-      <td style="text-align:right">
-        <button type="button" class="btn btn-sm btn-ghost" data-route="${r.key}">${btnText}</button>
-      </td>
-    </tr>
-  `).join('');
+  if (!tbody) return;
+  const filtered = currentRouteFilter === 'all'
+    ? ROUTES
+    : ROUTES.filter((r) => r.cat === currentRouteFilter);
 
-  tbody.querySelectorAll('button[data-route]').forEach((btn) => {
+  const btnText = currentLang === 'sk' ? 'Dopytovať' : 'Inquire';
+  const capLabel = currentLang === 'sk' ? '1 – 8 osôb' : '1 – 8 pax';
+  const agreeLabel = currentLang === 'sk' ? 'Dohodou' : 'By agreement';
+
+  tbody.innerHTML = filtered.map((r) => {
+    const title = currentLang === 'sk' ? r.sk : r.en;
+    const sub = currentLang === 'sk' ? r.skSub : r.enSub;
+    return `
+      <tr>
+        <td>
+          <strong>${title}</strong>
+          <span class="route-sub">${sub}</span>
+        </td>
+        <td class="mono">${r.km} km</td>
+        <td class="mono">${r.timeLabel}</td>
+        <td class="mono">${capLabel}</td>
+        <td><span class="pill-agreement">${agreeLabel}</span></td>
+        <td style="text-align:right">
+          <button type="button" class="btn btn-sm btn-ghost" data-select-route="${r.key}">${btnText}</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  tbody.querySelectorAll('button[data-select-route]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const route = ROUTES.find((item) => item.key === btn.dataset.route);
+      const route = ROUTES.find((item) => item.key === btn.dataset.selectRoute);
       if (!route) return;
       document.getElementById('fTo').value = currentLang === 'sk' ? route.sk : route.en;
+      const kindSelect = document.getElementById('fServiceKind');
+      if (route.cat === 'event') {
+        kindSelect.value = 'wedding_event';
+      } else if (route.cat === 'airport') {
+        kindSelect.value = 'airport';
+      } else {
+        kindSelect.value = 'tatras_trip';
+      }
+      updateDynamicFormField();
       document.getElementById('rezervacia').scrollIntoView({ behavior: 'smooth' });
+      showToast(currentLang === 'sk' ? `Vybratá trasa: ${route.sk}` : `Selected route: ${route.en}`);
     });
   });
 }
 
-function calculatePrice(km, tripType) {
-  const base = SITE_CONFIG.baseFee + km * SITE_CONFIG.ratePerKm;
-  let total = Math.max(SITE_CONFIG.minPrice, base);
-  if (tripType === 'roundtrip') {
-    total = total * 2 * SITE_CONFIG.roundtripDiscount;
-  }
-  return Math.round(total / 5) * 5;
+function formatDurationMinutes(mins) {
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  if (h === 0) return `${m} min`;
+  if (m === 0) return `${h} h`;
+  return `${h} h ${m} min`;
 }
 
-function updateCalculator() {
-  const presetEl = document.getElementById('calcPreset');
-  const kmEl = document.getElementById('calcKm');
-  const typeEl = document.getElementById('calcTripType');
-  const paxEl = document.getElementById('calcPax');
+function updateDeparturePlanner() {
+  const routeSelect = document.getElementById('planRoute');
+  const timeInput = document.getElementById('planTargetTime');
+  const bufferSelect = document.getElementById('planBuffer');
+  const kmInput = document.getElementById('planKm');
+  const paxInput = document.getElementById('planPax');
+  if (!routeSelect || !timeInput) return;
 
-  const km = Math.max(1, Number(kmEl.value) || 1);
-  const tripType = typeEl.value;
-  const pax = Math.max(1, Number(paxEl.value) || 1);
+  const route = ROUTES.find((r) => r.key === routeSelect.value);
+  const km = Math.max(5, Number(kmInput.value) || (route ? route.km : 100));
+  const driveMin = route && km === route.km ? route.driveMin : Math.max(15, Math.round((km / 78) * 60));
+  const safetyMin = route && km === route.km ? route.safetyMin : Math.max(15, Math.round(driveMin * 0.18));
+  const checkInMin = Number(bufferSelect.value) || 120;
+  const pax = Math.max(1, Math.min(8, Number(paxInput.value) || 4));
 
-  document.getElementById('calcPaxVal').textContent = pax;
-  const route = ROUTES.find((r) => r.key === presetEl.value);
-  let total = route && km === route.km ? route.price : calculatePrice(km, 'oneway');
-  if (tripType === 'roundtrip') {
-    total = Math.round((total * 2 * SITE_CONFIG.roundtripDiscount) / 5) * 5;
+  document.getElementById('planPaxVal').textContent = String(pax);
+
+  const parts = (timeInput.value || '14:30').split(':');
+  const targetH = Number(parts[0]) || 14;
+  const targetM = Number(parts[1]) || 30;
+  const targetFormatted = `${String(targetH).padStart(2, '0')}:${String(targetM).padStart(2, '0')}`;
+
+  let rawPickup = targetH * 60 + targetM - (driveMin + safetyMin + checkInMin);
+  rawPickup = Math.floor(rawPickup / 5) * 5;
+  let prevDay = false;
+  while (rawPickup < 0) {
+    rawPickup += 1440;
+    prevDay = true;
   }
+  rawPickup = rawPickup % 1440;
+  const pickHH = String(Math.floor(rawPickup / 60)).padStart(2, '0');
+  const pickMM = String(rawPickup % 60).padStart(2, '0');
 
-  document.getElementById('calcPrice').textContent = `${total} €`;
-  const tripLabel = tripType === 'roundtrip'
-    ? (currentLang === 'sk' ? 'spiatočná' : 'round trip')
-    : (currentLang === 'sk' ? '1 smer' : 'one way');
-  document.getElementById('calcMeta').textContent = currentLang === 'sk'
-    ? `${km} km · ${tripLabel} · celé vozidlo Hyundai Staria (8+1)`
-    : `${km} km · ${tripLabel} · entire Hyundai Staria (8+1)`;
+  const dayBadge = prevDay
+    ? (currentLang === 'sk' ? ' (deň vopred)' : ' (prev. evening)')
+    : '';
 
-  const perPerson = (total / pax).toFixed(2).replace('.', currentLang === 'sk' ? ',' : '.');
-  document.getElementById('calcPerPerson').textContent = currentLang === 'sk'
-    ? `≈ ${perPerson} € / osoba`
-    : `≈ €${perPerson} / person`;
+  document.getElementById('planPickupTime').textContent = `${pickHH}:${pickMM}`;
+  document.getElementById('planMeta').textContent = currentLang === 'sk'
+    ? `Pre termín o ${targetFormatted}${dayBadge} · ${km} km · vrátane dopravnej rezervy`
+    : `For ${targetFormatted}${dayBadge} · ${km} km · road & check-in buffer included`;
+
+  document.getElementById('planDriveSummary').textContent =
+    `${formatDurationMinutes(driveMin)} + ${safetyMin} min`;
+
+  document.getElementById('planPaxSummary').textContent = currentLang === 'sk'
+    ? `Čierny Hyundai Staria (${pax} / 8 os.)`
+    : `Black Hyundai Staria (${pax} / 8 pax)`;
+}
+
+function updateDynamicFormField() {
+  const kind = document.getElementById('fServiceKind')?.value || 'airport';
+  const label = document.getElementById('dynamicExtraLabel');
+  const input = document.getElementById('fFlight');
+  if (!label || !input) return;
+
+  if (kind === 'airport') {
+    label.textContent = currentLang === 'sk' ? 'Číslo letu (nepovinné)' : 'Flight number (optional)';
+    input.placeholder = 'FR 4128 / OS 742';
+  } else if (kind === 'wedding_event') {
+    label.textContent = currentLang === 'sk' ? 'Rozsah svadobnej pohotovosti' : 'Wedding standby duration';
+    input.placeholder = currentLang === 'sk' ? 'Napr. obrad + nočný rozvoz 22:00–03:00' : 'e.g. ceremony + night shuttle 22:00–03:00';
+  } else if (kind === 'corporate_vip') {
+    label.textContent = currentLang === 'sk' ? 'Názov firmy / fakturácia' : 'Company name / invoicing';
+    input.placeholder = currentLang === 'sk' ? 'Napr. faktúra na firmu s.r.o.' : 'e.g. corporate invoice requested';
+  } else {
+    label.textContent = currentLang === 'sk' ? 'Športová / XXL batožina' : 'Ski / oversized luggage';
+    input.placeholder = currentLang === 'sk' ? 'Napr. 4 páry lyží / detský kočík' : 'e.g. 4 ski sets / stroller';
+  }
+}
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('staria_lang', lang);
+  document.documentElement.lang = lang;
+  const dict = I18N[lang];
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    const val = dict[key];
+    if (!val) return;
+    if (val.includes('<strong>')) {
+      el.innerHTML = val;
+    } else {
+      el.textContent = val;
+    }
+  });
+
+  const toggle = document.getElementById('langToggle');
+  if (toggle) toggle.textContent = lang === 'sk' ? 'EN' : 'SK';
+
+  renderCabinSvg(currentCabinMode);
+  renderRoutes();
+  updateDeparturePlanner();
+  updateDynamicFormField();
+}
+
+function applyContactConfig() {
+  const telHref = `tel:+${SITE_CONFIG.phoneRaw}`;
+  const mailHref = `mailto:${SITE_CONFIG.email}`;
+
+  const setIf = (id, fn) => {
+    const el = document.getElementById(id);
+    if (el) fn(el);
+  };
+
+  setIf('contactPhone', (el) => { el.textContent = SITE_CONFIG.phoneDisplay; });
+  setIf('contactEmail', (el) => { el.textContent = SITE_CONFIG.email; });
+  setIf('topPhoneLink', (el) => { el.textContent = SITE_CONFIG.phoneDisplay; el.href = telHref; });
+  setIf('topEmailLink', (el) => { el.textContent = SITE_CONFIG.email; el.href = mailHref; });
+  setIf('cardPhoneLink', (el) => { el.href = telHref; });
+  setIf('cardEmailLink', (el) => { el.href = mailHref; });
+  setIf('dockCallLink', (el) => { el.href = telHref; });
+  setIf('yearSpan', (el) => { el.textContent = String(new Date().getFullYear()); });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('contactPhone').textContent = SITE_CONFIG.phoneDisplay;
-  document.getElementById('contactEmail').textContent = SITE_CONFIG.email;
+  applyContactConfig();
+
+  const progressEl = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    if (!progressEl) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+    progressEl.style.width = `${pct.toFixed(1)}%`;
+  }, { passive: true });
+
+  const fDate = document.getElementById('fDate');
+  if (fDate && !fDate.value) {
+    const tomorrow = new Date(Date.now() + 86400000);
+    tomorrow.setHours(9, 0, 0, 0);
+    const pad = (n) => String(n).padStart(2, '0');
+    fDate.value = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}T09:00`;
+  }
 
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(open));
-  });
-  navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
-  });
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
 
-  document.getElementById('langToggle').addEventListener('click', () => {
+  document.getElementById('langToggle')?.addEventListener('click', () => {
     applyLanguage(currentLang === 'sk' ? 'en' : 'sk');
   });
 
-  const presetEl = document.getElementById('calcPreset');
-  const kmEl = document.getElementById('calcKm');
-  presetEl.addEventListener('change', () => {
-    const route = ROUTES.find((r) => r.key === presetEl.value);
-    if (route) kmEl.value = route.km;
-    updateCalculator();
-  });
-  kmEl.addEventListener('input', () => {
-    const route = ROUTES.find((r) => r.km === Number(kmEl.value));
-    presetEl.value = route ? route.key : 'custom';
-    updateCalculator();
-  });
-  document.getElementById('calcTripType').addEventListener('change', updateCalculator);
-  document.getElementById('calcPax').addEventListener('input', updateCalculator);
+  const dialog = document.getElementById('lightboxDialog');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCaption');
+  const openLightbox = (key) => {
+    if (!dialog || !lbImg || !window.STARIA_MEDIA || !window.STARIA_MEDIA[key]) return;
+    lbImg.src = window.STARIA_MEDIA[key];
+    const cap = PHOTO_CAPTIONS[key];
+    lbCap.textContent = cap ? (currentLang === 'sk' ? cap.sk : cap.en) : 'Hyundai Staria 8+1';
+    lbImg.alt = lbCap.textContent;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+  };
 
-  document.getElementById('applyCalcBtn').addEventListener('click', () => {
-    const route = ROUTES.find((r) => r.key === presetEl.value);
-    if (route) {
-      document.getElementById('fTo').value = currentLang === 'sk' ? route.sk : route.en;
-    } else {
-      document.getElementById('fTo').value = `${kmEl.value} km (${currentLang === 'sk' ? 'vlastná trasa' : 'custom route'})`;
-    }
-    document.getElementById('fPax').value = document.getElementById('calcPax').value;
-    const est = document.getElementById('calcPrice').textContent;
-    const noteEl = document.getElementById('fNote');
-    const trip = document.getElementById('calcTripType').value === 'roundtrip'
-      ? (currentLang === 'sk' ? 'spiatočná jazda' : 'round trip')
-      : (currentLang === 'sk' ? 'jednosmerná jazda' : 'one way');
-    noteEl.value = `${trip}, odhad z kalkulačky: ${est}`;
-    document.getElementById('rezervacia').scrollIntoView({ behavior: 'smooth' });
+  document.querySelectorAll('.js-lightbox-trigger').forEach((el) => {
+    el.addEventListener('click', () => openLightbox(el.dataset.photo));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(el.dataset.photo);
+      }
+    });
+  });
+  document.getElementById('lightboxCloseBtn')?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
   });
 
-  document.getElementById('bookingForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('fName').value.trim();
-    const phone = document.getElementById('fPhone').value.trim();
-    const from = document.getElementById('fFrom').value.trim();
-    const to = document.getElementById('fTo').value.trim();
-    const date = document.getElementById('fDate').value;
-    const pax = document.getElementById('fPax').value;
-    const service = document.getElementById('fService').value;
-    const note = document.getElementById('fNote').value.trim();
-    const out = document.getElementById('bookingOutput');
-
-    if (!name || !phone || !from || !to || !date) {
-      out.hidden = false;
-      out.textContent = currentLang === 'sk'
-        ? 'Prosím vyplňte všetky povinné polia označené hviezdičkou (*).'
-        : 'Please fill in all required fields marked with (*).';
-      return;
-    }
-
-    const formattedDate = date.replace('T', ' ');
-    const summary = [
-      'Dopyt na prepravu — Hyundai Staria (8+1)',
-      `Meno: ${name}`,
-      `Telefón: ${phone}`,
-      `Trasa: ${from} -> ${to}`,
-      `Termín: ${formattedDate}`,
-      `Počet osôb: ${pax}`,
-      `Služba: ${service}`,
-      note ? `Poznámka: ${note}` : ''
-    ].filter(Boolean).join('\n');
-
-    const waUrl = `https://wa.me/${SITE_CONFIG.phoneRaw}?text=${encodeURIComponent(summary)}`;
-    const mailUrl = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent('Rezervácia prepravy — ' + from + ' → ' + to)}&body=${encodeURIComponent(summary)}`;
-
-    out.hidden = false;
-    out.innerHTML = `
-      <strong>${currentLang === 'sk' ? 'Súhrn rezervácie je pripravený:' : 'Your booking summary is ready:'}</strong>
-      <pre style="white-space:pre-wrap;margin:0.5rem 0;font-family:inherit;color:#e5e7eb">${summary}</pre>
-      <div class="actions-row">
-        <a class="btn btn-sm btn-gold" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn btn-sm btn-ghost" href="${mailUrl}">E-mail</a>
-        <button type="button" class="btn btn-sm btn-ghost" id="copySummaryBtn">${currentLang === 'sk' ? 'Kopírovať text' : 'Copy text'}</button>
-      </div>
-    `;
-    document.getElementById('copySummaryBtn').addEventListener('click', () => {
-      navigator.clipboard?.writeText(summary);
-      document.getElementById('copySummaryBtn').textContent = currentLang === 'sk' ? 'Skopírované ✓' : 'Copied ✓';
+  document.querySelectorAll('.dc-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.dc-tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      const mode = tab.dataset.presetMode;
+      const qbRoute = document.getElementById('qbRoute');
+      if (!qbRoute) return;
+      if (mode === 'wedding') {
+        qbRoute.value = 'svadba';
+        document.getElementById('qbPax').value = '8';
+      } else if (mode === 'vip') {
+        qbRoute.value = 'tatry';
+        document.getElementById('qbPax').value = '6';
+      } else {
+        qbRoute.value = 'krakov';
+        document.getElementById('qbPax').value = '4';
+      }
     });
   });
 
-  applyLanguage('sk');
+  document.getElementById('quickDispatchForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fromVal = document.getElementById('qbFrom').value.trim() || 'Kežmarok';
+    const routeKey = document.getElementById('qbRoute').value;
+    const paxVal = document.getElementById('qbPax').value;
+
+    document.getElementById('fFrom').value = fromVal;
+    document.getElementById('fPax').value = paxVal;
+    document.getElementById('planPax').value = paxVal;
+
+    if (routeKey === 'svadba') {
+      document.getElementById('fServiceKind').value = 'wedding_event';
+      document.getElementById('fTo').value = currentLang === 'sk'
+        ? 'Svadobný odvoz a nočný rozvoz hostí (Kežmarok a okolie)'
+        : 'Wedding chauffeur & night guest shuttle (Kežmarok area)';
+      updateDynamicFormField();
+      document.getElementById('rezervacia').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    const route = ROUTES.find((r) => r.key === routeKey);
+    if (route) {
+      document.getElementById('planRoute').value = route.key;
+      document.getElementById('planKm').value = String(route.km);
+      document.getElementById('fTo').value = currentLang === 'sk' ? route.sk : route.en;
+    }
+    updateDeparturePlanner();
+    document.getElementById('planovac').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.querySelectorAll('.js-prefill-service').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.getElementById('fServiceKind').value = btn.dataset.kind || 'wedding_event';
+      document.getElementById('fTo').value = btn.dataset.to || '';
+      updateDynamicFormField();
+      document.getElementById('rezervacia').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  document.querySelectorAll('.cabin-mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cabin-mode-btn').forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      renderCabinSvg(btn.dataset.mode);
+    });
+  });
+
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentRouteFilter = btn.dataset.filter;
+      renderRoutes();
+    });
+  });
+
+  const planRoute = document.getElementById('planRoute');
+  const planKm = document.getElementById('planKm');
+  planRoute?.addEventListener('change', () => {
+    const route = ROUTES.find((r) => r.key === planRoute.value);
+    if (route) planKm.value = String(route.km);
+    updateDeparturePlanner();
+  });
+  planKm?.addEventListener('input', () => {
+    const match = ROUTES.find((r) => r.km === Number(planKm.value));
+    planRoute.value = match ? match.key : 'custom';
+    updateDeparturePlanner();
+  });
+  document.getElementById('planTargetTime')?.addEventListener('input', updateDeparturePlanner);
+  document.getElementById('planBuffer')?.addEventListener('change', updateDeparturePlanner);
+  document.getElementById('planTripMode')?.addEventListener('change', updateDeparturePlanner);
+  document.getElementById('planPax')?.addEventListener('input', updateDeparturePlanner);
+
+  document.getElementById('applyPlanBtn')?.addEventListener('click', () => {
+    const route = ROUTES.find((r) => r.key === planRoute.value);
+    document.getElementById('fTo').value = route
+      ? (currentLang === 'sk' ? route.sk : route.en)
+      : `${planKm.value} km (${currentLang === 'sk' ? 'vlastná trasa' : 'custom route'})`;
+
+    document.getElementById('fPax').value = document.getElementById('planPax').value;
+    const pickupHHMM = document.getElementById('planPickupTime').textContent;
+    const fDateEl = document.getElementById('fDate');
+    if (fDateEl && fDateEl.value.includes('T')) {
+      fDateEl.value = `${fDateEl.value.split('T')[0]}T${pickupHHMM}`;
+    }
+
+    const modeVal = document.getElementById('planTripMode').value;
+    const modeLabel = modeVal === 'roundtrip'
+      ? (currentLang === 'sk' ? 'Spiatočný transfer' : 'Round-trip transfer')
+      : modeVal === 'standby'
+        ? (currentLang === 'sk' ? 'Jazda s pohotovosťou / čakaním' : 'Transfer with standby')
+        : (currentLang === 'sk' ? 'Jednosmerný odvoz' : 'One-way transfer');
+    const targetTime = document.getElementById('planTargetTime').value;
+
+    document.getElementById('fNote').value = currentLang === 'sk'
+      ? `${modeLabel} · plánovaný odlet/začiatok o ${targetTime} (odporúčaný odchod z Kežmarku ${pickupHHMM}) · prosím o cenovú ponuku dohodou`
+      : `${modeLabel} · scheduled flight/event at ${targetTime} (recommended Kežmarok pickup ${pickupHHMM}) · please send custom quote`;
+
+    document.getElementById('rezervacia').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('fName').focus({ preventScroll: true });
+    showToast(currentLang === 'sk' ? 'Údaje z plánovača boli prenesené do dopytu.' : 'Planner itinerary copied to form.');
+  });
+
+  document.getElementById('fServiceKind')?.addEventListener('change', updateDynamicFormField);
+
+  const requiredFields = [
+    { id: 'fName', errId: 'errName', sk: 'Zadajte prosím vaše meno.', en: 'Please enter your name.' },
+    { id: 'fPhone', errId: 'errPhone', sk: 'Zadajte telefónne číslo.', en: 'Please enter a phone number.' },
+    { id: 'fFrom', errId: 'errFrom', sk: 'Zadajte miesto nástupu.', en: 'Please enter pickup address.' },
+    { id: 'fTo', errId: 'errTo', sk: 'Zadajte cieľ cesty.', en: 'Please enter destination.' },
+    { id: 'fDate', errId: 'errDate', sk: 'Vyberte dátum a čas.', en: 'Please select date and time.' }
+  ];
+
+  requiredFields.forEach((f) => {
+    const input = document.getElementById(f.id);
+    input?.addEventListener('input', () => {
+      if (input.value.trim()) {
+        input.removeAttribute('aria-invalid');
+        document.getElementById(f.errId).textContent = '';
+      }
+    });
+  });
+
+  document.getElementById('bookingForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let firstInvalid = null;
+
+    requiredFields.forEach((f) => {
+      const input = document.getElementById(f.id);
+      const err = document.getElementById(f.errId);
+      if (!input.value.trim()) {
+        input.setAttribute('aria-invalid', 'true');
+        err.textContent = currentLang === 'sk' ? f.sk : f.en;
+        if (!firstInvalid) firstInvalid = input;
+      } else {
+        input.removeAttribute('aria-invalid');
+        err.textContent = '';
+      }
+    });
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    const customerName = document.getElementById('fName').value.trim();
+    const phone = document.getElementById('fPhone').value.trim();
+    const pickupLocation = document.getElementById('fFrom').value.trim();
+    const destination = document.getElementById('fTo').value.trim();
+    const pickupDateTimeIso = document.getElementById('fDate').value;
+    const passengers = Number(document.getElementById('fPax').value) || 4;
+    const serviceKind = document.getElementById('fServiceKind').value;
+    const extraDetail = document.getElementById('fFlight').value.trim();
+    const childSeatIsofix = document.getElementById('fChildSeat').checked;
+    const rawNote = document.getElementById('fNote').value.trim();
+    const combinedNotes = [extraDetail, rawNote].filter(Boolean).join(' · ');
+
+    let serverTicket = null;
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName,
+          phone,
+          pickupLocation,
+          destination,
+          pickupDateTimeIso,
+          passengers,
+          childSeatIsofix,
+          serviceKind,
+          flightNumber: serviceKind === 'airport' ? extraDetail : '',
+          notes: combinedNotes
+        })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.ticket) serverTicket = data.ticket;
+      }
+    } catch {
+      // Static GitHub Pages / OpenBot Site fallback
+    }
+
+    const serviceNamesSk = {
+      airport: 'Letiskový transfer',
+      wedding_event: 'Svadba / rodinná oslava',
+      corporate_vip: 'Firemná / VIP preprava',
+      tatras_trip: 'Výlet / Vysoké Tatry'
+    };
+
+    const summary = serverTicket || [
+      'DOPYT PREPRAVY — STARIA KEŽMAROK (8+1)',
+      `Meno: ${customerName}`,
+      `Telefón: ${phone}`,
+      `Trasa: ${pickupLocation} → ${destination}`,
+      `Termín vyzdvihnutia: ${pickupDateTimeIso.replace('T', ' ')}`,
+      `Počet pasažierov: ${passengers} / 8 (čierny Hyundai Staria 8+1)`,
+      `Služba: ${serviceNamesSk[serviceKind] || serviceKind}`,
+      `Detská sedačka ISOFIX: ${childSeatIsofix ? 'Áno' : 'Nie'}`,
+      'Cena prepravy: Dohodou (prosím o cenovú ponuku)',
+      combinedNotes ? `Poznámka: ${combinedNotes}` : ''
+    ].filter(Boolean).join('\n');
+
+    const waUrl = `https://wa.me/${SITE_CONFIG.phoneRaw}?text=${encodeURIComponent(summary)}`;
+    const mailUrl = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`Dopyt prepravy (Cena dohodou): ${pickupLocation} → ${destination}`)}&body=${encodeURIComponent(summary)}`;
+
+    const out = document.getElementById('bookingOutput');
+    out.hidden = false;
+    out.innerHTML = `
+      <strong>${currentLang === 'sk' ? 'Dopyt (Cena dohodou) je pripravený na odoslanie:' : 'Your quote inquiry (Price by agreement) is ready:'}</strong>
+      <pre class="ticket-pre"></pre>
+      <div class="actions-row">
+        <a class="btn btn-sm btn-gold" href="${waUrl}" target="_blank" rel="noopener">Odoslať cez WhatsApp</a>
+        <a class="btn btn-sm btn-ghost" href="${mailUrl}">Odoslať E-mailom</a>
+        <button type="button" class="btn btn-sm btn-ghost" id="copyTicketBtn">${currentLang === 'sk' ? 'Skopírovať text' : 'Copy text'}</button>
+      </div>
+    `;
+    out.querySelector('.ticket-pre').textContent = summary;
+
+    document.getElementById('copyTicketBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(summary);
+      document.getElementById('copyTicketBtn').textContent = currentLang === 'sk' ? 'Skopírované ✓' : 'Copied ✓';
+      showToast(currentLang === 'sk' ? 'Dopyt bol skopírovaný do schránky.' : 'Inquiry copied to clipboard.');
+    });
+  });
+
+  applyLanguage(currentLang);
 });
