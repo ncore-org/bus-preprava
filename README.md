@@ -4,12 +4,12 @@ Kompletná enterprise full-stack webová aplikácia pre súkromnú prepravu osô
 
 ## Živé nasadenie
 - **Okamžitý živý web (OpenBot Hosting):** https://staria-kezmarok-preprava-osob-premiova-sukromna-9zrfp9k2jc.openbot.site
-- **GitHub Pages adresa:** https://ncore-org.github.io/bus-preprava/ *(vyžaduje jednorazové zapnutie v Settings → Pages)*
+- **GitHub Pages adresa:** https://ncore-org.github.io/bus-preprava/ *(publikuje sa z vetvy `gh-pages`)*
 
 ## Architektúra repozitára (Enterprise Full-Stack)
 ```text
 bus-preprava/
-├── .github/workflows/pages.yml   # CI testy (Node 22) + nasadenie na GitHub Pages
+├── .github/workflows/pages.yml   # CI testy (Node 22) + kontrolný statický build
 ├── Dockerfile                    # Produkčný Node 22 Alpine kontajner s HEALTHCHECK
 ├── docker-compose.yml            # Jednoduché produkčné spustenie s perzistentným úložiskom
 ├── package.json                  # Full-stack skripty (start, dev, test, typecheck)
@@ -50,4 +50,4 @@ docker compose up --build -d
 ```
 
 ## Konfigurácia kontaktov
-Telefónne číslo, WhatsApp a e-mail sa menia centrálne v `app.js` v objekte `SITE_CONFIG`.
+Na úvodnej stránke nastavte skutočný telefón, WhatsApp a e-mail v `app.js` v objekte `SITE_CONFIG`. Stránky generované buildom preberajú kontakty z `content/data.mjs` v objekte `SITE`. Pri nenastavených kontaktoch sa nezobrazujú nefunkčné odkazy na ukážkové údaje.
