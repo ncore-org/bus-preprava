@@ -82,7 +82,7 @@ export function describeServiceSk(service: ServiceDetails): string {
         : "Firemná / VIP preprava";
     case "tatras_trip":
       return service.oversizedLuggageOrSkis
-        ? "Výlet / Vysoké Tatry (vrátane lyží / XXL batožiny)"
+        ? "Výlet / Vysoké Tatry (požiadavka na lyže / XXL batožinu)"
         : "Výlet / Vysoké Tatry";
     default: {
       const _exhaustive: never = service;
@@ -104,7 +104,7 @@ export function formatDispatchTicketSk(params: {
     `Termín vyzdvihnutia: ${inquiry.pickupDateTimeIso.replace("T", " ")}`,
     `Počet pasažierov: ${inquiry.passengers} / 8 (čierny Hyundai Staria 8+1)`,
     `Služba: ${describeServiceSk(inquiry.service)}`,
-    `Detská sedačka ISOFIX: ${inquiry.childSeatIsofix ? "Áno" : "Nie"}`,
+    `Požiadavka na detskú sedačku: ${inquiry.childSeatIsofix ? "Áno" : "Nie"}`,
     `Cena prepravy: ${inquiry.pricingAgreement} (vyžiadaná cenová ponuka)`,
     inquiry.notes ? `Poznámka: ${inquiry.notes}` : "",
   ].filter(Boolean);

@@ -146,40 +146,12 @@
       card.classList.add('fx-card');
       card.addEventListener('pointermove', function (e) {
         var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width;
-        var y = (e.clientY - r.top) / r.height;
+        var x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        var y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
         card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
         card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-        card.style.setProperty('--ry', ((x - 0.5) * 5).toFixed(2) + 'deg');
-        card.style.setProperty('--rx', ((0.5 - y) * 4).toFixed(2) + 'deg');
-      });
-      card.addEventListener('pointerleave', function () {
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
       });
     });
-
-    $$('.btn-gold, .hero-cta .btn').forEach(function (btn) {
-      btn.classList.add('magnetic');
-      btn.addEventListener('pointermove', function (e) {
-        var r = btn.getBoundingClientRect();
-        var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-        var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-        btn.style.transform = 'translate(' + (dx * 9).toFixed(1) + 'px,' + (dy * 7).toFixed(1) + 'px)';
-      });
-      btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
-    });
-
-    var glow = document.createElement('div');
-    glow.className = 'fx-cursor';
-    glow.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(glow);
-    window.addEventListener('pointermove', function (e) {
-      glow.style.setProperty('--cx', e.clientX + 'px');
-      glow.style.setProperty('--cy', e.clientY + 'px');
-      glow.classList.add('on');
-    }, { passive: true });
-    document.addEventListener('pointerleave', function () { glow.classList.remove('on'); });
   }
 
   /* ---------- 5. Counters ---------- */
@@ -221,7 +193,7 @@
     var destLabel = $('#hrDestLabel', root);
     var nameEl = $('#hrDest', root), subEl = $('#hrSub', root), kmEl = $('#hrKm', root), timeEl = $('#hrTime', root);
     var chipsEl = $('#hrChips', root);
-    var current = null, raf = 0, autoTimer = 0, userPaused = false, startT = 0;
+    var current = null, raf = 0, startT = 0;
 
     var chipKeys = opts.chips || ['poprad', 'kosice', 'krakov', 'budapest', 'vieden', 'zakopane', 'tatry'];
     if (chipsEl) {
@@ -230,8 +202,8 @@
         var r = routes.filter(function (x) { return x.key === k; })[0];
         if (!r) return;
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'hr-chip'; b.setAttribute('role', 'tab'); b.dataset.key = k;
-        b.addEventListener('click', function () { userPaused = true; root.classList.add('hr-paused'); select(k, true); clearTimeout(autoTimer); autoTimer = setTimeout(function () { userPaused = false; root.classList.remove('hr-paused'); schedule(); }, 14000); });
+        b.type = 'button'; b.className = 'hr-chip'; b.setAttribute('aria-pressed', 'false'); b.dataset.key = k;
+        b.addEventListener('click', function () { select(k, true, true); });
         chipsEl.appendChild(b);
       });
     }
@@ -243,14 +215,14 @@
       return 'M24 ' + y + ' C 110 ' + (y - 68 + (lift - 28) * 0.1) + ', 250 ' + (lift - 20) + ', 336 ' + y;
     }
 
-    function select(key, fromUser) {
+    function select(key, fromUser, animate) {
       var r = routes.filter(function (x) { return x.key === key; })[0];
       if (!r) return;
       current = key;
       var L = lang();
       $$('.hr-chip', root).forEach(function (c) {
         c.textContent = SHORT[c.dataset.key][L];
-        c.setAttribute('aria-selected', String(c.dataset.key === key));
+        c.setAttribute('aria-pressed', String(c.dataset.key === key));
       });
       if (nameEl) nameEl.textContent = L === 'sk' ? r.sk : r.en;
       if (subEl) subEl.textContent = L === 'sk' ? r.skSub : r.enSub;
@@ -270,9 +242,15 @@
           path.style.transition = 'stroke-dashoffset 1.3s cubic-bezier(.16,1,.3,1)';
           path.style.strokeDashoffset = '0';
         } else { path.style.strokeDashoffset = '0'; }
-        startT = performance.now();
-        if (!raf && car) raf = requestAnimationFrame(drive);
-        if (reduceMotion && car) placeCar(1);
+        if (raf) cancelAnimationFrame(raf);
+        if (animate && !reduceMotion && car) {
+          startT = performance.now();
+          placeCar(0);
+          raf = requestAnimationFrame(drive);
+        } else if (car) {
+          placeCar(1);
+          raf = 0;
+        }
       }
       // keep the quick-dispatch select in sync when the option exists
       if (fromUser && opts.syncForm !== false) {
@@ -291,31 +269,16 @@
     }
 
     function drive(now) {
-      var DUR = 3600, PAUSE = 900;
-      var t = ((now - startT) % (DUR + PAUSE));
-      var p = Math.min(1, t / DUR);
-      var eased = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      var p = Math.min(1, (now - startT) / 1550);
+      var eased = 1 - Math.pow(1 - p, 3);
       placeCar(eased);
-      raf = requestAnimationFrame(drive);
+      if (p < 1) raf = requestAnimationFrame(drive);
+      else raf = 0;
     }
 
-    function schedule() {
-      if (reduceMotion || opts.auto === false) return;
-      clearTimeout(autoTimer);
-      autoTimer = setTimeout(function () {
-        if (userPaused || document.hidden) { schedule(); return; }
-        var i = chipKeys.indexOf(current);
-        select(chipKeys[(i + 1) % chipKeys.length], false);
-        schedule();
-      }, 4800);
-    }
+    new MutationObserver(function () { if (current) select(current, false, false); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
-    root.addEventListener('pointerenter', function () { root.classList.add('hr-paused'); clearTimeout(autoTimer); });
-    root.addEventListener('pointerleave', function () { if (!userPaused) { root.classList.remove('hr-paused'); schedule(); } });
-    new MutationObserver(function () { if (current) select(current, false); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-
-    select(opts.start || chipKeys[Math.min(2, chipKeys.length - 1)], false);
-    schedule();
+    select(opts.start || chipKeys[Math.min(2, chipKeys.length - 1)], false, true);
     return { select: select };
   }
 
@@ -343,7 +306,7 @@
     var chips = $$('[data-blog-filter]');
     var cards = $$('[data-blog-card]');
     if (!chips.length || !cards.length) return;
-    var input = $('#blogSearch'), empty = $('.blog-empty');
+    var input = $('#blogSearch'), empty = $('.blog-empty'), resultCount = $('#blogResultCount');
     var active = 'all';
     var apply = function () {
       var term = (input && input.value || '').trim().toLowerCase();
@@ -354,16 +317,28 @@
         if (ok) { shown++; c.classList.add('is-in'); }
       });
       if (empty) empty.style.display = shown ? 'none' : 'block';
+      if (resultCount) {
+        if (lang() === 'sk') {
+          var lastDigit = shown % 10, lastTwo = shown % 100;
+          var noun = shown === 1 ? 'článok' : (lastDigit >= 2 && lastDigit <= 4 && (lastTwo < 12 || lastTwo > 14) ? 'články' : 'článkov');
+          resultCount.textContent = shown + ' ' + noun;
+        } else {
+          resultCount.textContent = shown + (shown === 1 ? ' article' : ' articles');
+        }
+      }
     };
     chips.forEach(function (b) {
       b.addEventListener('click', function () {
         chips.forEach(function (x) { x.classList.remove('active'); });
         b.classList.add('active');
+        chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
         active = b.dataset.blogFilter;
         apply();
       });
     });
     if (input) input.addEventListener('input', apply);
+    new MutationObserver(function () { apply(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    apply();
   }
 
   /* ---------- 9. Share buttons ---------- */
@@ -382,14 +357,10 @@
     });
   }
 
-  /* ---------- 10. Marquee duplication for seamless loop ---------- */
+  /* ---------- 10. Destination strip stays readable and non-looping ---------- */
   function setupMarquee() {
     var track = document.getElementById('destMarquee');
-    if (!track || track.dataset.cloned) return;
-    track.dataset.cloned = '1';
-    Array.prototype.slice.call(track.children).forEach(function (n) {
-      var c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; track.appendChild(c);
-    });
+    if (track) track.removeAttribute('data-cloned');
   }
 
   function init() {

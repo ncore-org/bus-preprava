@@ -18,6 +18,7 @@ const OUT = path.resolve(ROOT, process.env.BUILD_OUT ?? 'dist');
 const ASSET_VERSION = createHash('sha256')
   .update(await readFile(path.join(ROOT, 'styles.css')))
   .update(await readFile(path.join(ROOT, 'motion.css')))
+  .update(await readFile(path.join(ROOT, 'theme.css')))
   .update(await readFile(path.join(ROOT, 'app.js')))
   .update(await readFile(path.join(ROOT, 'motion.js')))
   .digest('hex')
@@ -28,7 +29,7 @@ const BLOG_META = { ...JSON.parse(await readFile(path.join(ROOT, 'content/blog-m
 const IMG = { hero: 'staria-hero.webp', interior: 'staria-interior.webp', occasions: 'staria-occasions.webp' };
 const IMG_ALT = {
   hero: 'Čierny Hyundai Staria 8+1 pod štítmi Vysokých Tatier',
-  interior: 'Interiér čierneho Hyundai Staria so sedadlami z kože a výhľadom na Tatry',
+  interior: 'Interiér čierneho Hyundai Staria s klasickou strechou bez panoramatického presklenia',
   occasions: 'Čierny Hyundai Staria pristavený pred kaštieľom',
 };
 const MONTHS = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
@@ -86,6 +87,7 @@ function layout({ depth, title, description, canonical, body, jsonld = [], image
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${root}styles.css?v=${ASSET_VERSION}" />
   <link rel="stylesheet" href="${root}motion.css?v=${ASSET_VERSION}" />
+  <link rel="stylesheet" href="${root}theme.css?v=${ASSET_VERSION}" />
   ${ld}
 </head>
 <body>
@@ -94,7 +96,7 @@ function layout({ depth, title, description, canonical, body, jsonld = [], image
 
   <div class="topbar">
     <div class="container topbar-inner">
-      <div class="topbar-status"><span class="live-dot" aria-hidden="true"></span><span>Nonstop rezervácie 24/7 · Základňa Kežmarok &amp; Vysoké Tatry</span></div>
+      <div class="topbar-status"><span class="live-dot" aria-hidden="true"></span><span>Súkromná preprava z Kežmarku · Letiská · Tatry · Oslavy</span></div>
       <div class="topbar-right">
         <span class="topbar-pill">CENA DOHODOU</span>
         ${phoneLink}${phoneLink && emailLink ? '<span class="sep" aria-hidden="true">/</span>' : ''}${emailLink}
@@ -108,7 +110,7 @@ function layout({ depth, title, description, canonical, body, jsonld = [], image
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 36 36" width="34" height="34" fill="none"><rect x="1.5" y="1.5" width="33" height="33" rx="9" fill="#0E1118" stroke="#D6B26E" stroke-opacity="0.55" stroke-width="1.5"/><path d="M7.5 20.5C7.5 15.5 11.2 12 16.5 11.5H24.8C27.6 11.5 29.4 13.8 30 17.8L30.3 22C30.3 23.4 29.2 24.3 27.7 24.3H9.6C8.3 24.3 7.5 23.4 7.5 22V20.5Z" stroke="#EFD6A2" stroke-width="1.75" stroke-linejoin="round"/><path d="M8.5 18.2H15.8" stroke="#D6B26E" stroke-width="1.75" stroke-linecap="round"/><circle cx="12.5" cy="24.3" r="2.4" fill="#0E1118" stroke="#EFD6A2" stroke-width="1.75"/><circle cx="25.2" cy="24.3" r="2.4" fill="#0E1118" stroke="#EFD6A2" stroke-width="1.75"/></svg>
         </span>
-        <span class="brand-text"><strong>${SITE.brand}</strong><small>${SITE.tagline}</small></span>
+        <span class="brand-text"><strong>${SITE.brand}</strong><small>Súkromná preprava · 8+1</small></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Hlavná navigácia">
         ${navA('home', 'index.html', 'Domov')}
@@ -118,6 +120,7 @@ function layout({ depth, title, description, canonical, body, jsonld = [], image
         </span>
         ${navA('vehicle', 'vozidlo/', 'Hyundai Staria')}
         ${navA('routes', 'index.html#trasy', 'Trasy')}
+        ${navA('planner', 'index.html#planovac', 'Plánovač')}
         ${navA('blog', 'blog/', 'Blog')}
       </nav>
       <div class="nav-actions">
@@ -157,8 +160,17 @@ ${body.replaceAll('../index.html', root + 'index.html')}
   <script>
     (function () {
       var t = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
-      if (t && n) t.addEventListener('click', function () { var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', String(o)); });
-      document.querySelectorAll('.nav-dd-btn').forEach(function (b) { b.addEventListener('click', function () { var d = b.parentElement; var o = d.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); }); });
+      if (t && n) {
+        var close = function () { n.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); };
+        t.addEventListener('click', function () { var open = !n.classList.contains('open'); n.classList.toggle('open', open); t.setAttribute('aria-expanded', String(open)); });
+        n.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        document.addEventListener('click', function (e) { if (n.classList.contains('open') && !n.contains(e.target) && !t.contains(e.target)) close(); });
+        window.addEventListener('resize', function () { if (window.innerWidth > 980) close(); }, { passive: true });
+      }
+      document.querySelectorAll('.nav-dd-btn').forEach(function (b) {
+        b.addEventListener('click', function () { var d = b.parentElement; var open = !d.classList.contains('open'); d.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); });
+      });
     })();
   </script>
   <script src="${root}motion.js?v=${ASSET_VERSION}" defer></script>
@@ -211,7 +223,7 @@ const widget = (r, id, withChips) => `
     <div><strong id="hrDest">${esc(r.sk)}</strong><span id="hrSub" class="hr-sub">${esc(r.skSub)}</span></div>
     <div class="hr-metrics mono"><span><b id="hrKm">${r.km}</b> km</span><span><b id="hrTime">${esc(r.timeLabel)}</b></span></div>
   </div>
-  ${withChips ? '<div class="hr-chips" id="hrChips" role="tablist"></div>' : ''}
+  ${withChips ? '<div class="hr-chips" id="hrChips" role="group" aria-label="Výber cieľa trasy"></div>' : ''}
 </div>`;
 
 const iconFeatures = (features) => `<div class="feature-grid">${features.map(([t, d], i) => `<article class="feature"><div class="f-icon">${icon(i)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
@@ -334,24 +346,24 @@ function routePage(r) {
 function vehiclePage() {
   const root = '../';
   const specs = [
-    ['Model', 'Hyundai Staria'], ['Farba', 'Čierna metalíza (Obsidian Black)'], ['Kapacita', '8 pasažierov + vodič (8 + 1)'],
-    ['Sedadlá', 'Kožené, tri rady, opierky hlavy'], ['Klimatizácia', 'Trojzónová, výduchy pre každý rad'], ['Vstup', 'Posuvné dvere z oboch strán'],
-    ['Nabíjanie', 'USB v každom rade'], ['Deti', 'ISOFIX, sedačka na požiadanie'], ['Cena prepravy', 'Dohodou'],
+    ['Model', 'Hyundai Staria'], ['Prevedenie', 'Čierna metalíza'], ['Kapacita', '8 cestujúcich + vodič (8 + 1)'],
+    ['Batožina', 'Závisí od počtu cestujúcich a rozmerov batožiny'],
+    ['Strecha a osvetlenie', 'Bez panoramatickej strechy a dekoratívneho LED osvetlenia'], ['Cena prepravy', 'Dohodou'],
   ];
   const modes = [
-    ['8 + 1 · Plná kapacita', 'Všetkých 8 pasažierov, batožina za 3. radom. Ideálne pre letiskové transfery a spoločné výlety.'],
-    ['6 + 1 · Lyže a batožina', 'Menej cestujúcich, viac miesta na lyže, snowboardy a veľké kufre.'],
-    ['4 + 1 · Svadba a VIP', 'Komfortné sedenie pre menšiu skupinu s dostatkom priestoru na šaty a doplnky.'],
+    ['8 + 1 · Plná kapacita', 'Osem miest pre cestujúcich a samostatné miesto vodiča. Objem batožiny závisí od počtu osôb a rozmerov batožiny.'],
+    ['6 + 1 · Športová výbava', 'Pri menšej skupine môže zostať viac priestoru na výbavu. Rozmery potvrďte pred cestou.'],
+    ['4 + 1 · Menšia skupina', 'Počet cestujúcich a rozmery batožiny určujú, koľko priestoru zostane vo vozidle.'],
   ];
   const body = `
     <section class="page-hero"><div class="container page-hero-grid">
       <div>
         ${breadcrumb(root, [['Hyundai Staria 8+1', null]])}
         <span class="pill-gold">Flotila · Vlajková loď</span>
-        <h1>Hyundai Staria <em class="editorial-accent">Obsidian Black · 8 + 1</em></h1>
-        <p class="lead">Moderná čierna silueta, priestranná kožená kabína a miesto pre 8 pasažierov aj ich batožinu. Jedno vozidlo pre celú skupinu.</p>
-        <div class="cta-row"><a class="btn btn-gold" href="${root}index.html#rezervacia">Vyžiadať cenu dohodou</a><a class="btn btn-ghost" href="${root}index.html#vozidlo">Interaktívny pôdorys sedadiel</a></div>
-        ${factStrip([['Kapacita', '8 + 1'], ['Farba', 'Čierna'], ['Cena', 'Dohodou'], ['Rady sedadiel', '3']])}
+        <h1>Hyundai Staria <em class="editorial-accent">Čierna metalíza · 8 + 1</em></h1>
+        <p class="lead">Čierny Hyundai Staria pre súkromné jazdy z Kežmarku. Kabína má klasickú strechu bez panoramatického presklenia a dekoratívneho LED osvetlenia.</p>
+        <div class="cta-row"><a class="btn btn-gold" href="${root}index.html#rezervacia">Pripraviť dopyt · Cena dohodou</a><a class="btn btn-ghost" href="${root}index.html#vozidlo">Pozrieť pôdorys sedadiel</a></div>
+        <nav class="vehicle-destinations" aria-label="Obľúbené ciele z Kežmarku"><span>Z Kežmarku</span><a href="${root}trasy/poprad/">Poprad</a><a href="${root}trasy/strbske/">Štrbské Pleso</a><a href="${root}trasy/tatry/">Vysoké Tatry</a><a href="${root}trasy/zakopane/">Zakopané</a></nav>
       </div>
       <figure class="page-hero-media"><img src="${root}assets/staria-interior.webp" alt="${esc(IMG_ALT.interior)}" width="1200" height="900" fetchpriority="high"/><span class="pill-dark ph-tag mono">INTERIÉR</span></figure>
     </div></section>
@@ -359,7 +371,7 @@ function vehiclePage() {
     <section class="section"><div class="container">
       ${sectionHead('Galéria', 'Exteriér, interiér a pristavenie')}
       <div class="feature-grid">
-        ${['hero', 'interior', 'occasions'].map((k, i) => `<figure class="interior-frame" style="margin:0"><img src="${root}assets/${IMG[k]}" alt="${esc(IMG_ALT[k])}" loading="lazy" decoding="async" /><figcaption class="interior-caption"><span>${['Exteriér pod Tatrami', 'Kožený interiér', 'Svadby a oslavy'][i]}</span><span class="mono">0${i + 1}</span></figcaption></figure>`).join('')}
+        ${['hero', 'interior', 'occasions'].map((k, i) => `<figure class="interior-frame" style="margin:0"><img src="${root}assets/${IMG[k]}" alt="${esc(IMG_ALT[k])}" loading="lazy" decoding="async" /><figcaption class="interior-caption"><span>${['Exteriér pod Tatrami', 'Interiér 8+1', 'Svadby a oslavy'][i]}</span><span class="mono">0${i + 1}</span></figcaption></figure>`).join('')}
       </div>
     </div></section>
 
@@ -373,11 +385,11 @@ function vehiclePage() {
       ${sectionHead('Prečo Staria', 'Priestor, pokoj a štýl')}
       ${iconFeatures([
         ['Jedno auto namiesto dvoch', 'Celá skupina cestuje spolu. Menej organizácie, menej parkovania, viac času na rozhovor.'],
-        ['Veľký batožinový priestor', 'Kufre na letisko, kočík alebo lyžiarska výbava. Napíšte nám, čo beriete.'],
-        ['Komfort pre dlhé trasy', 'Tri zóny klimatizácie, kožené sedadlá a nabíjanie počas cesty.'],
+        ['Priestor podľa obsadenia', 'Rozmery kufrov a počet cestujúcich ovplyvňujú dostupný priestor. Pri lyžiach alebo kočíku ich uveďte v dopyte.'],
+        ['Kapacita 8+1', 'Osem miest pre cestujúcich a samostatné miesto pre vodiča.'],
         ['Reprezentatívny vzhľad', 'Čierna metalíza pôsobí elegantne na svadbách aj pri firemných hosťoch.'],
-        ['Bezpečnosť detí', 'Uchytenie ISOFIX a detská sedačka na požiadanie.'],
-        ['Dostupné z oboch strán', 'Posuvné dvere z oboch strán uľahčujú nastupovanie v spoločenskom oblečení.'],
+        ['Strecha bez panorámy', 'Konkrétna verzia vozidla nemá panoramatické presklenie ani dekoratívne LED osvetlenie.'],
+        ['Doplnky na potvrdenie', 'Detskú sedačku alebo špeciálnu výbavu uveďte v dopyte; dostupnosť potvrdíme.'],
       ])}
     </div></section>
 
@@ -388,7 +400,7 @@ function vehiclePage() {
     ${ctaBand(root, { title: 'Rezervujte si čierny Hyundai Staria', text: 'Pošlite dátum, trasu a počet osôb. Cenu dohodneme vopred.', href: 'index.html#rezervacia' })}`;
   return layout({
     depth: 1, title: 'Hyundai Staria 8+1 čierna | Vozidlo a výbava | STARIA KEŽMAROK',
-    description: 'Čierny Hyundai Staria s kapacitou 8+1: kožený interiér, trojzónová klimatizácia, posuvné dvere z oboch strán, ISOFIX. Preprava osôb z Kežmarku. Cena dohodou.',
+    description: 'Čierny Hyundai Staria z Kežmarku s miestami pre osem cestujúcich a vodiča. Batožinu plánujeme podľa počtu osôb a rozmerov. Cena dohodou.',
     canonical: urlFor('vozidlo/'), image: 'interior', active: 'vehicle', body,
     jsonld: [ldBreadcrumb([['Domov', ''], ['Hyundai Staria 8+1', 'vozidlo/']])],
   });
@@ -409,11 +421,12 @@ function blogIndexPage() {
       <p class="lead">Praktické rady na letiská, svadby, firemné akcie a výlety. Reálne časy, doklady, plánovanie a tipy pre cestovanie s deťmi aj lyžami.</p>
     </div></section>
     <section class="section" style="padding-top:0"><div class="container">
-      <article class="blog-feature"><div class="bf-media"><img src="${root}assets/${IMG[fm.image]}" alt="${esc(IMG_ALT[fm.image])}" loading="eager" /></div><div class="bf-body"><div class="blog-meta-top"><span class="pill-gold">Odporúčame</span><span class="mono">${feat.read} min čítania</span></div><h2><a href="${root}blog/${feat.slug}/">${esc(fm.h1)}</a></h2><p class="muted">${esc(fm.lead)}</p><a class="btn btn-gold" href="${root}blog/${feat.slug}/">Čítať článok</a></div></article>
+      <article class="blog-feature" data-blog-card data-category="${feat.category}"><div class="bf-media"><img src="${root}assets/${IMG[fm.image]}" alt="${esc(IMG_ALT[fm.image])}" loading="eager" /></div><div class="bf-body"><div class="blog-meta-top"><span class="pill-gold">Odporúčame</span><span class="mono">${feat.read} min čítania</span></div><h2><a href="${root}blog/${feat.slug}/">${esc(fm.h1)}</a></h2><p class="muted">${esc(fm.lead)}</p><a class="btn btn-gold" href="${root}blog/${feat.slug}/">Čítať článok</a></div></article>
       <div class="blog-toolbar">
-        <div class="filter-tabs" role="group" aria-label="Filter kategórií"><button type="button" class="filter-btn active" data-blog-filter="all">Všetko</button>${Object.entries(CATEGORY_LABELS).map(([k, v]) => `<button type="button" class="filter-btn" data-blog-filter="${k}">${esc(v)}</button>`).join('')}</div>
+        <div class="filter-tabs" role="group" aria-label="Filter kategórií"><button type="button" class="filter-btn active" data-blog-filter="all" aria-pressed="true">Všetko</button>${Object.entries(CATEGORY_LABELS).map(([k, v]) => `<button type="button" class="filter-btn" data-blog-filter="${k}" aria-pressed="false">${esc(v)}</button>`).join('')}</div>
         <label class="blog-search"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="blogSearch" type="search" placeholder="Hľadať v článkoch…" aria-label="Hľadať v článkoch" /></label>
       </div>
+      <p class="blog-result-count" id="blogResultCount" role="status" aria-live="polite"></p>
       <div class="blog-grid-full">${rest.map(card).join('')}</div>
       <p class="blog-empty">Nenašli sa žiadne články. Skúste iný výraz alebo kategóriu.</p>
     </div></section>
@@ -489,12 +502,13 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
 
-  for (const f of ['index.html', 'styles.css', 'motion.css', 'app.js', 'motion.js', 'favicon.svg', 'manifest.webmanifest', 'robots.txt']) {
+  for (const f of ['index.html', 'styles.css', 'motion.css', 'theme.css', 'app.js', 'motion.js', 'favicon.svg', 'manifest.webmanifest', 'robots.txt']) {
     if (f === 'index.html') {
       const html = await readFile(path.join(ROOT, f), 'utf8');
       await writeFile(path.join(OUT, f), html
         .replace('href="styles.css"', `href="styles.css?v=${ASSET_VERSION}"`)
         .replace('href="motion.css"', `href="motion.css?v=${ASSET_VERSION}"`)
+        .replace('href="theme.css"', `href="theme.css?v=${ASSET_VERSION}"`)
         .replace('src="app.js"', `src="app.js?v=${ASSET_VERSION}"`)
         .replace('src="motion.js"', `src="motion.js?v=${ASSET_VERSION}"`));
     } else {

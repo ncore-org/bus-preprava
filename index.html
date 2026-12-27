@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>STARIA KEŽMAROK | Prémiová preprava osôb 8+1 · Letiská, Svadby, Oslavy</title>
   <meta name="description" content="Reprezentatívna súkromná preprava osôb z Kežmarku a Vysokých Tatier v čiernom Hyundai Staria (8+1 miest). Letiskové transfery (Poprad, Košice, Krakov, Viedeň, Bratislava, Budapešť), svadby, oslavy a firemné jazdy. Cena dohodou." />
-  <meta name="theme-color" content="#06070a" />
+  <meta name="theme-color" content="#0c272c" />
   <meta property="og:title" content="STARIA KEŽMAROK — Prémiová preprava osôb (Hyundai Staria 8+1)" />
   <meta property="og:description" content="Súkromné letiskové transfery, svadby, oslavy a VIP preprava z Kežmarku v čiernom Hyundai Staria (8+1). Cena dohodou." />
   <meta property="og:type" content="website" />
@@ -25,6 +25,7 @@
   <link rel="preload" as="image" href="assets/staria-hero.webp" type="image/webp" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="motion.css" />
+  <link rel="stylesheet" href="theme.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,7 +56,7 @@
     <div class="container topbar-inner">
       <div class="topbar-status">
         <span class="live-dot" aria-hidden="true"></span>
-        <span data-i18n="topbar.avail">Nonstop rezervácie 24/7 · Základňa Kežmarok & Vysoké Tatry</span>
+        <span data-i18n="topbar.avail">Súkromná preprava z Kežmarku · Letiská · Tatry · Oslavy</span>
       </div>
       <div class="topbar-right">
         <span class="topbar-pill" data-i18n="topbar.pricing">CENA DOHODOU</span>
@@ -95,7 +96,7 @@
       <div class="nav-actions">
         <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language / Prepnúť jazyk">EN</button>
         <a href="#rezervacia" class="btn btn-sm btn-gold nav-cta" data-i18n="nav.book">Nezáväzný dopyt</a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="navLinks">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Otvoriť menu" data-i18n-aria-label="a11y.openMenu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -115,12 +116,12 @@
           </div>
 
           <h1>
-            <span data-i18n="hero.titleMain">Reprezentatívna preprava v čiernom</span>
-            <em class="editorial-accent">Hyundai Staria 8+1</em>
+            <span data-i18n="hero.titleMain">Preprava z Kežmarku, ktorá začína pri vašich dverách.</span>
+            <em class="editorial-accent" data-i18n="hero.vehicleLine">Čierny Hyundai Staria 8+1</em>
           </h1>
 
           <p class="hero-lead" data-i18n="hero.lead">
-            Spoľahlivý odvoz z Kežmarku a okolia na medzinárodné letiská, svadby, rodinné oslavy, firemné podujatia a výlety do Tatier. Súkromné vozidlo v čiernej metalíze pre až 8 pasažierov s osobným vodičom a férovou cenou dohodou.
+            Jeden súkromný odvoz z Kežmarku na letisko, svadbu, oslavu alebo do Tatier. Čierny Hyundai Staria má osem miest pre cestujúcich a vodiča; cenu si dohodneme vopred.
           </p>
 
           <div class="hero-cta">
@@ -135,7 +136,7 @@
         </div>
 
         <div class="hero-visual-wrap">
-          <figure class="hero-photo-frame js-lightbox-trigger" data-photo="hero" tabindex="0" role="button" aria-label="Zväčšiť fotografiu vozidla Hyundai Staria">
+          <figure class="hero-photo-frame js-lightbox-trigger" data-photo="hero" tabindex="0" role="button" aria-label="Zväčšiť fotografiu vozidla Hyundai Staria" data-i18n-aria-label="a11y.heroPhoto">
             <img
               src="assets/staria-hero.webp"
               data-media="hero"
@@ -147,14 +148,14 @@
             <figcaption class="hero-photo-badge">
               <div>
                 <span class="badge-tag">HYUNDAI STARIA EXECUTIVE</span>
-                <strong data-i18n="hero.captionTitle">Obsidian Black · 8 pasažierov + vodič</strong>
+                <strong data-i18n="hero.captionTitle">Čierna metalíza · 8 pasažierov + vodič</strong>
               </div>
               <span class="mono badge-pill" data-i18n="common.dohodou">DOHODOU</span>
             </figcaption>
           </figure>
 
           <!-- Interactive Lightbox Gallery Triggers -->
-          <div class="gallery-strip" aria-label="Fotogaléria vozidla">
+          <div class="gallery-strip" aria-label="Fotogaléria vozidla" data-i18n-aria-label="a11y.gallery">
             <button type="button" class="gallery-thumb js-lightbox-trigger" data-photo="hero">
               <span data-i18n="gal.t1">01 · Exteriér Tatry</span>
               <span class="mono">↗</span>
@@ -174,14 +175,14 @@
       <!-- Multi-Tab Dispatch Console -->
       <div class="container">
 
-    <div class="hero-route wide" id="heroRoute" aria-label="Interaktívna ukážka trás z Kežmarku">
+    <div class="hero-route wide" id="heroRoute" aria-label="Interaktívna ukážka trás z Kežmarku" data-i18n-aria-label="a11y.routeWidget">
       <div class="hr-head">
         <span class="live-dot" aria-hidden="true"></span>
         <span data-i18n="hr.title">Trasy z Kežmarku naživo</span>
         <span class="hr-hint mono" data-i18n="hr.hint">klikni na cieľ</span>
       </div>
       <div class="hr-stage">
-        <svg viewBox="0 0 360 120" class="hr-svg" role="img" aria-label="Animovaná trasa z Kežmarku do vybranej destinácie">
+        <svg viewBox="0 0 360 120" class="hr-svg" role="img" aria-label="Animovaná trasa z Kežmarku do vybranej destinácie" data-i18n-aria-label="a11y.routeDiagram">
           <defs>
             <linearGradient id="hrGrad" x1="0" x2="1" y1="0" y2="0">
               <stop offset="0" stop-color="#EFD6A2"/><stop offset="1" stop-color="#D6B26E"/>
@@ -213,21 +214,21 @@
           <span><b id="hrTime">2 h 55 min</b></span>
         </div>
       </div>
-      <div class="hr-chips" id="hrChips" role="tablist" aria-label="Výber destinácie"></div>
+      <div class="hr-chips" id="hrChips" role="group" aria-label="Výber cieľa trasy" data-i18n-aria-label="a11y.routeSelect"></div>
       </div>
     </div>
 
         <div class="dispatch-console">
           <div class="dc-top">
-            <div class="dc-tabs" role="tablist" aria-label="Rýchly výber účelu jazdy">
-              <button type="button" class="dc-tab active" data-preset-mode="airport" data-i18n="dc.tabAirport">Letiskový transfer</button>
-              <button type="button" class="dc-tab" data-preset-mode="wedding" data-i18n="dc.tabWedding">Svadba & oslava</button>
-              <button type="button" class="dc-tab" data-preset-mode="vip" data-i18n="dc.tabVip">Firemná jazda & Tatry</button>
+            <div class="dc-tabs" role="group" aria-label="Rýchly výber účelu jazdy" data-i18n-aria-label="a11y.quickMode">
+              <button type="button" class="dc-tab active" aria-pressed="true" data-preset-mode="airport" data-i18n="dc.tabAirport">Letiskový transfer</button>
+              <button type="button" class="dc-tab" aria-pressed="false" data-preset-mode="wedding" data-i18n="dc.tabWedding">Svadba & oslava</button>
+              <button type="button" class="dc-tab" aria-pressed="false" data-preset-mode="vip" data-i18n="dc.tabVip">Firemná jazda & Tatry</button>
             </div>
             <span class="pill-agreement" data-i18n="common.priceByAgreement">Cena prepravy: Dohodou</span>
           </div>
 
-          <form class="quick-bar" id="quickDispatchForm" aria-label="Rýchly dopyt prepravy">
+          <form class="quick-bar" id="quickDispatchForm" aria-label="Rýchly dopyt prepravy" data-i18n-aria-label="a11y.quickForm">
             <div class="qb-field">
               <label for="qbFrom" data-i18n="qb.from">Miesto vyzdvihnutia</label>
               <input type="text" id="qbFrom" value="Kežmarok" required />
@@ -264,18 +265,18 @@
     </section>
 
     <!-- Destination marquee -->
-    <div class="dest-marquee" aria-label="Obsluhované destinácie">
+    <div class="dest-marquee" aria-label="Obsluhované destinácie" data-i18n-aria-label="a11y.destinations">
       <div class="dm-track" id="destMarquee">
-        <a href="trasy/poprad/">Poprad-Tatry <b>TAT</b></a>
-        <a href="trasy/kosice/">Košice <b>KSC</b></a>
-        <a href="trasy/krakov/">Krakov <b>KRK</b></a>
-        <a href="trasy/budapest/">Budapešť <b>BUD</b></a>
+        <a href="trasy/poprad/"><span data-i18n="routes.chipPoprad">Poprad-Tatry</span> <b>TAT</b></a>
+        <a href="trasy/kosice/"><span data-i18n="routes.chipKosice">Košice</span> <b>KSC</b></a>
+        <a href="trasy/krakov/"><span data-i18n="routes.chipKrakow">Krakov</span> <b>KRK</b></a>
+        <a href="trasy/budapest/"><span data-i18n="routes.chipBudapest">Budapešť</span> <b>BUD</b></a>
         <a href="trasy/bratislava/">Bratislava <b>BTS</b></a>
-        <a href="trasy/vieden/">Viedeň <b>VIE</b></a>
+        <a href="trasy/vieden/"><span data-i18n="routes.chipVienna">Viedeň</span> <b>VIE</b></a>
         <a href="trasy/tatry/">Tatranská Lomnica</a>
         <a href="trasy/strbske/">Štrbské Pleso</a>
         <a href="trasy/zakopane/">Zakopane</a>
-        <a href="sluzby/svadby-oslavy/">Svadby &amp; oslavy</a>
+        <a href="sluzby/svadby-oslavy/" data-i18n="routes.events">Svadby &amp; oslavy</a>
       </div>
     </div>
 
@@ -339,7 +340,7 @@
                   <span class="service-price-note" data-i18n="common.dohodou">Cena dohodou</span>
                 </div>
                 <p data-i18n="services.s1.d">
-                  Priamy odvoz z Kežmarku na letiská Poprad-Tatry, Košice, Krakov, Viedeň, Bratislava a Budapešť. Sledujeme číslo letu online — pri meškaní príletu prispôsobíme vyzdvihnutie.
+                  Priamy odvoz z Kežmarku na letiská Poprad-Tatry, Košice, Krakov, Viedeň, Bratislava a Budapešť. Pri spiatočnej ceste uveďte číslo letu, aby ste si mohli dohodnúť čas vyzdvihnutia podľa aktuálneho príletu.
                 </p>
                 <a class="card-more" href="sluzby/letiskove-transfery/" data-i18n="common.more">Viac o službe →</a>
               </div>
@@ -358,7 +359,7 @@
                   <span class="service-price-note" data-i18n="common.dohodou">Cena dohodou</span>
                 </div>
                 <p data-i18n="services.s3.d">
-                  Reprezentatívny transfer pre obchodných partnerov, manažérov, konferencie a teambuildingy v Tatrách. Samozrejmosťou je diskrétnosť, dochvíľnosť a fakturácia pre firmy.
+                  Súkromný transfer pre obchodných partnerov, konferencie, hotelových hostí a teambuildingy v Tatrách. V dopyte uveďte adresy, harmonogram a prípadnú požiadavku na firemný doklad.
                 </p>
                 <a class="card-more" href="sluzby/firemna-preprava/" data-i18n="common.more">Viac o službe →</a>
               </div>
@@ -392,7 +393,7 @@
         <div class="section-header-split">
           <div>
             <p class="section-kicker" data-i18n="vehicle.kicker">Flotila · Vlajková loď</p>
-            <h2>Hyundai Staria <span class="editorial-accent">Obsidian Black · 8+1</span></h2>
+            <h2>Hyundai Staria <span class="editorial-accent">Čierna metalíza · 8+1</span></h2>
           </div>
           <p class="section-intro" data-i18n="vehicle.desc">
             Moderná aerodynamická silueta v čiernej farbe, tmavé tónované okná a nadštandardný vnútorný priestor pre 8 pasažierov + vodiča.
@@ -401,18 +402,18 @@
 
         <div class="vehicle-showcase-grid">
           <div class="vehicle-photo-col">
-            <figure class="interior-frame js-lightbox-trigger" data-photo="interior" role="button" tabindex="0" aria-label="Zväčšiť fotografiu interiéru Hyundai Staria">
+            <figure class="interior-frame js-lightbox-trigger" data-photo="interior" role="button" tabindex="0" aria-label="Zväčšiť fotografiu interiéru Hyundai Staria" data-i18n-aria-label="a11y.vehiclePhoto">
               <img
                 src="assets/staria-interior.webp"
                 data-media="interior"
-                alt="Interiér čierneho Hyundai Staria 8+1 s koženými sedadlami a výhľadom na Vysoké Tatry"
+                alt="Interiér čierneho Hyundai Staria 8+1 s klasickou strechou bez panoramatického presklenia"
                 width="1200"
                 height="900"
                 loading="lazy"
                 decoding="async"
               />
               <figcaption class="interior-caption">
-                <span data-i18n="vehicle.photoCap">Klimatizovaná kabína s elektrickými posuvnými dverami z oboch strán</span>
+                <span data-i18n="vehicle.photoCap">Kabína bez panoramatickej strechy a dekoratívneho LED osvetlenia</span>
                 <span class="mono">8 + 1</span>
               </figcaption>
             </figure>
@@ -423,8 +424,8 @@
                   <path d="M12 3V21M5 7L19 17M19 7L5 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
                 </svg>
                 <div>
-                  <strong data-i18n="am.acTitle">3-zónová klimatizácia</strong>
-                  <span data-i18n="am.acDesc">Samostatné stropné výduchy pre každý rad sedadiel</span>
+                  <strong data-i18n="am.acTitle">8 miest pre cestujúcich</strong>
+                  <span data-i18n="am.acDesc">Osem pasažierov a samostatné miesto pre vodiča</span>
                 </div>
               </div>
               <div class="amenity">
@@ -433,8 +434,8 @@
                   <path d="M10 2V4M14 2V4M11 11L9.5 14H12.5L11 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <div>
-                  <strong data-i18n="am.usbTitle">USB nabíjanie v každom rade</strong>
-                  <span data-i18n="am.usbDesc">Nabité telefóny a tablety aj na dlhých trasách</span>
+                  <strong data-i18n="am.usbTitle">Batožina podľa skupiny</strong>
+                  <span data-i18n="am.usbDesc">Počet kusov a rozmery uveďte pri príprave dopytu</span>
                 </div>
               </div>
               <div class="amenity">
@@ -443,8 +444,8 @@
                   <path d="M7 15L15 7M11 16L17 10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
                 </svg>
                 <div>
-                  <strong data-i18n="am.glassTitle">Tmavé tónované okná</strong>
-                  <span data-i18n="am.glassDesc">Diskrétne súkromie a príjemný polotieň pre VIP hostí aj rodiny</span>
+                  <strong data-i18n="am.glassTitle">Interiér bez panorámy</strong>
+                  <span data-i18n="am.glassDesc">Klasická strecha bez panoramatického presklenia a dekoratívnych LED</span>
                 </div>
               </div>
               <div class="amenity">
@@ -453,8 +454,8 @@
                   <path d="M9 12.5L11 14.5L15.5 10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <div>
-                  <strong data-i18n="am.safeTitle">ISOFIX & asistenčné systémy</strong>
-                  <span data-i18n="am.safeDesc">Detská autosedačka pripravená na požiadanie</span>
+                  <strong data-i18n="am.safeTitle">Doplnky na potvrdenie</strong>
+                  <span data-i18n="am.safeDesc">Detskú sedačku alebo špeciálnu výbavu uveďte v dopyte; dostupnosť potvrdíme</span>
                 </div>
               </div>
             </div>
@@ -464,13 +465,13 @@
           <div class="cabin-config-card">
             <div class="cabin-card-head">
               <div>
-                <span class="section-kicker" data-i18n="cabin.kicker">Interaktívny pôdorys</span>
-                <h3 data-i18n="cabin.title">Konfigurácia sedadiel 8 + 1</h3>
+                <span class="section-kicker" data-i18n="cabin.kicker">Orientačný plán obsadenia</span>
+                <h3 data-i18n="cabin.title">8 cestujúcich + vodič</h3>
               </div>
-              <span class="mono pill-dark">OBSIDIAN BLACK</span>
+              <span class="mono pill-dark">ČIERNA METALÍZA</span>
             </div>
 
-            <div class="cabin-modes" role="tablist" aria-label="Režimy usporiadania kabíny">
+            <div class="cabin-modes" role="tablist" aria-label="Orientačné usporiadanie sedadiel" data-i18n-aria-label="a11y.cabinModes">
               <button type="button" class="cabin-mode-btn active" role="tab" aria-selected="true" data-mode="full" data-i18n="cabin.modeFull">
                 8 + 1 Plná kapacita
               </button>
@@ -483,7 +484,7 @@
             </div>
 
             <div class="cabin-blueprint-wrap">
-              <svg viewBox="0 0 360 440" class="cabin-svg" id="cabinSvg" role="img" aria-label="Pôdorys sedadiel Hyundai Staria 8+1">
+              <svg viewBox="0 0 360 440" class="cabin-svg" id="cabinSvg" role="img" aria-label="Pôdorys sedadiel Hyundai Staria 8+1" data-i18n-aria-label="a11y.cabinDiagram">
                 <rect x="36" y="16" width="288" height="408" rx="46" fill="#0C0F16" stroke="#2D3343" stroke-width="2"/>
                 <path d="M76 22 Q180 12 284 22" stroke="#EFD6A2" stroke-width="3.5" stroke-linecap="round" fill="none"/>
                 <path d="M58 76 C68 46, 292 46, 302 76 L292 104 L68 104 Z" fill="#171C28" stroke="#3A4256" stroke-width="1.2"/>
@@ -498,7 +499,7 @@
               </div>
               <div>
                 <span data-i18n="cabin.statBags">Batožina</span>
-                <strong class="mono" id="cabinStatBagsVal">8 ks kufrov</strong>
+                <strong class="mono" id="cabinStatBagsVal">Podľa batožiny</strong>
               </div>
               <div>
                 <span data-i18n="cabin.statBest">Využitie</span>
@@ -506,7 +507,7 @@
               </div>
             </div>
             <p class="cabin-desc" id="cabinModeDesc">
-              Všetkých 8 pasažierov má plnohodnotné sedadlo s opierkou hlavy, klimatizáciou a plnohodnotným batožinovým priestorom za 3. radom.
+              Schéma je orientačná. Priestor na batožinu závisí od počtu cestujúcich a typu výbavy.
             </p>
           </div>
         </div>
@@ -526,11 +527,11 @@
           </p>
         </div>
 
-        <div class="filter-tabs" role="tablist" aria-label="Filter kategórií trás">
-          <button type="button" class="filter-btn active" data-filter="all" data-i18n="routes.fAll">Všetky trasy</button>
-          <button type="button" class="filter-btn" data-filter="airport" data-i18n="routes.fAirport">Letiská EÚ</button>
-          <button type="button" class="filter-btn" data-filter="tatry" data-i18n="routes.fTatry">Tatry & región</button>
-          <button type="button" class="filter-btn" data-filter="event" data-i18n="routes.fEvent">Svadby & oslavy</button>
+        <div class="filter-tabs" role="group" aria-label="Filter kategórií trás" data-i18n-aria-label="a11y.routeFilter">
+          <button type="button" class="filter-btn active" aria-pressed="true" data-filter="all" data-i18n="routes.fAll">Všetky trasy</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="airport" data-i18n="routes.fAirport">Letiská EÚ</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="tatry" data-i18n="routes.fTatry">Tatry & región</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="event" data-i18n="routes.fEvent">Svadby & oslavy</button>
         </div>
 
         <div class="table-wrap">
@@ -679,8 +680,8 @@
         <div class="standards-grid">
           <article class="std-card">
             <span class="std-num mono">01</span>
-            <h3 data-i18n="std.c1.t">Monitoring letov v reálnom čase</h3>
-            <p data-i18n="std.c1.d">Sledujeme prílety na letiskách Poprad, Košice, Krakov, Viedeň aj Budapešť. Ak má spoj meškanie, automaticky prispôsobíme čas vyzdvihnutia.</p>
+            <h3 data-i18n="std.c1.t">Dohodnutý čas pri prílete</h3>
+            <p data-i18n="std.c1.d">Pri spiatočnej ceste uveďte číslo letu. Čas vyzdvihnutia si potvrdíte podľa aktuálnych informácií od dopravcu.</p>
           </article>
           <article class="std-card">
             <span class="std-num mono">02</span>
@@ -723,73 +724,73 @@
           <article class="blog-card">
             <div>
               <div class="blog-meta-top">
-                <span class="pill-gold">Letiskové transfery</span>
-                <span class="mono">5 min čítania</span>
+                <span class="pill-gold" data-i18n="blog.preview.airportTag">Letiskové transfery</span>
+                <span class="mono" data-i18n="blog.preview.time5">5 min čítania</span>
               </div>
               <h3>
                 <a href="blog/letiskovy-transfer-kezmarok-krakov-vieden-kosice/">
-                  Ako si naplánovať odvoz z Kežmarku na letiská Krakov, Košice, Viedeň a Budapešť
+                  <span data-i18n="blog.preview.airportTitle">Ako si naplánovať odvoz z Kežmarku na letiská Krakov, Košice, Viedeň a Budapešť</span>
                 </a>
               </h3>
               <p>
-                Reálne jazdné časy zo Spiša, kedy počítať s rezervou na hraniciach a prečo je súkromný transfer 8+1 pohodlnejší než dlhodobé parkovanie pri letisku.
+                <span data-i18n="blog.preview.airportDesc">Jazdné časy zo Spiša, rezerva na hraniciach a praktické otázky, ktoré si potvrdiť pred cestou na letisko.</span>
               </p>
             </div>
-            <a href="blog/letiskovy-transfer-kezmarok-krakov-vieden-kosice/" class="blog-link">Čítať článok →</a>
+            <a href="blog/letiskovy-transfer-kezmarok-krakov-vieden-kosice/" class="blog-link" data-i18n="blog.preview.read">Čítať článok →</a>
           </article>
 
           <article class="blog-card">
             <div>
               <div class="blog-meta-top">
-                <span class="pill-gold">Svadby & oslavy</span>
-                <span class="mono">4 min čítania</span>
+                <span class="pill-gold" data-i18n="blog.preview.weddingTag">Svadby & oslavy</span>
+                <span class="mono" data-i18n="blog.preview.time4">4 min čítania</span>
               </div>
               <h3>
                 <a href="blog/svadobny-rozvoz-hosti-kezmarok-tatry/">
-                  Svadobná preprava bez chaosu: Odvoz mladomanželov a nočný rozvoz hostí v Kežmarku
+                  <span data-i18n="blog.preview.weddingTitle">Svadobná preprava bez chaosu: odvoz mladomanželov a nočný rozvoz hostí v Kežmarku</span>
                 </a>
               </h3>
               <p>
-                Ako nastaviť časy odvozu od obradu až po ranné rozvozy z hostiny tak, aby sa nikto z rodiny nemusel obetovať ako šofér.
+                <span data-i18n="blog.preview.weddingDesc">Ako zladiť odvoz na obrad, presun hostí a nočné jazdy podľa vopred dohodnutého harmonogramu.</span>
               </p>
             </div>
-            <a href="blog/svadobny-rozvoz-hosti-kezmarok-tatry/" class="blog-link">Čítať článok →</a>
+            <a href="blog/svadobny-rozvoz-hosti-kezmarok-tatry/" class="blog-link" data-i18n="blog.preview.read">Čítať článok →</a>
           </article>
 
           <article class="blog-card">
             <div>
               <div class="blog-meta-top">
-                <span class="pill-gold">Hyundai Staria 8+1</span>
-                <span class="mono">4 min čítania</span>
+                <span class="pill-gold" data-i18n="blog.preview.vehicleTag">Hyundai Staria 8+1</span>
+                <span class="mono" data-i18n="blog.preview.time4">4 min čítania</span>
               </div>
               <h3>
                 <a href="blog/skupinova-preprava-8-plus-1-vyhody-hyundai-staria/">
-                  Prečo sa skupinová preprava 8+1 v čiernom Hyundai Staria oplatí viac než dve autá
+                  <span data-i18n="blog.preview.vehicleTitle">Skupinová preprava 8+1: čo zvážiť pred cestou z Kežmarku</span>
                 </a>
               </h3>
               <p>
-                Spoločná cesta jednej partie, miesto na 8 veľkých kufrov či lyže, trojzónová klimatizácia a nulový stres z cudzích diaľnic.
+                <span data-i18n="blog.preview.vehicleDesc">Pred cestou si zosúlaďte veľkosť skupiny, batožinu, trasu aj čas odchodu.</span>
               </p>
             </div>
-            <a href="blog/skupinova-preprava-8-plus-1-vyhody-hyundai-staria/" class="blog-link">Čítať článok →</a>
+            <a href="blog/skupinova-preprava-8-plus-1-vyhody-hyundai-staria/" class="blog-link" data-i18n="blog.preview.read">Čítať článok →</a>
           </article>
 
           <article class="blog-card">
             <div>
               <div class="blog-meta-top">
-                <span class="pill-gold">Tipy na výlety</span>
-                <span class="mono">5 min čítania</span>
+                <span class="pill-gold" data-i18n="blog.preview.tripTag">Tipy na výlety</span>
+                <span class="mono" data-i18n="blog.preview.time5">5 min čítania</span>
               </div>
               <h3>
                 <a href="blog/vylety-z-kezmarku-vysoke-tatry-pieniny-zakopane/">
-                  5 najkrajších celodenných výletov z Kežmarku pre rodiny a partie so súkromným vodičom
+                  <span data-i18n="blog.preview.tripTitle">5 celodenných výletov z Kežmarku pre rodiny a skupiny</span>
                 </a>
               </h3>
               <p>
-                Vysoké Tatry, Bachledova dolina, splav Pienin aj poľské Zakopane a termálne kúpele — bez hľadania plných parkovísk.
+                <span data-i18n="blog.preview.tripDesc">Nápady na výlety do Tatier, Bachledovej doliny, Pienin a poľského Zakopaného.</span>
               </p>
             </div>
-            <a href="blog/vylety-z-kezmarku-vysoke-tatry-pieniny-zakopane/" class="blog-link">Čítať článok →</a>
+            <a href="blog/vylety-z-kezmarku-vysoke-tatry-pieniny-zakopane/" class="blog-link" data-i18n="blog.preview.read">Čítať článok →</a>
           </article>
         </div>
       </div>
@@ -802,7 +803,7 @@
           <p class="section-kicker" data-i18n="book.kicker">Dispečing & Dopyt</p>
           <h2 data-i18n="book.title">Vyžiadajte si nezáväznú ponuku</h2>
           <p class="muted" data-i18n="book.sub">
-            Pošlite nám dátum, trasu a počet pasažierov — pripravíme vám presnú cenu dohodou na mieru a obratom potvrdíme dostupnosť čierneho Hyundai Staria.
+            Vyplňte trasu, termín, počet cestujúcich a batožinu. Web pripraví dopyt na skopírovanie alebo stiahnutie; kontaktné údaje na odoslanie zatiaľ nie sú nastavené.
           </p>
 
           <div class="dispatch-steps">
@@ -816,22 +817,22 @@
             <div class="d-step">
               <span class="mono">2</span>
               <div>
-                <strong data-i18n="book.step2.t">Navrhneme cenu dohodou</strong>
-                <p data-i18n="book.step2.d">Ozveme sa vám s jasnou ponukou bez skrytých poplatkov.</p>
+                <strong data-i18n="book.step2.t">Pripravíte si dopyt</strong>
+                <p data-i18n="book.step2.d">Text si môžete skopírovať alebo stiahnuť a poslať zvoleným kanálom.</p>
               </div>
             </div>
             <div class="d-step">
               <span class="mono">3</span>
               <div>
-                <strong data-i18n="book.step3.t">Pristavenie presne na adresu</strong>
-                <p data-i18n="book.step3.d">Čierny Hyundai Staria 8+1 vás vyzdvihne v dohodnutom čase.</p>
+                <strong data-i18n="book.step3.t">Cenu a dostupnosť si potvrdíte vopred</strong>
+                <p data-i18n="book.step3.d">Termín jazdy je záväzný až po osobnom potvrdení.</p>
               </div>
             </div>
           </div>
 
           <div class="contact-panel" id="contactPanel">
             <a class="contact-box" id="cardPhoneLink">
-              <span class="c-label" data-i18n="contact.phoneLabel">Nonstop Telefón / WhatsApp</span>
+              <span class="c-label" data-i18n="contact.phoneLabel">Telefón / WhatsApp</span>
               <strong class="mono" id="contactPhone">Telefón bude doplnený</strong>
               <small data-i18n="contact.placeholderNote">Priamy kontakt bude doplnený.</small>
             </a>
@@ -885,14 +886,14 @@
             <div class="field">
               <label for="fPax" data-i18n="form.pax">Počet pasažierov (max 8)</label>
               <select id="fPax" name="pax">
-                <option value="1">1 osoba</option>
-                <option value="2">2 osoby</option>
-                <option value="3">3 osoby</option>
-                <option value="4" selected>4 osoby</option>
-                <option value="5">5 osôb</option>
-                <option value="6">6 osôb</option>
-                <option value="7">7 osôb</option>
-                <option value="8">8 osôb (plná kapacita)</option>
+                <option value="1" data-i18n="form.pax1">1 osoba</option>
+                <option value="2" data-i18n="form.pax2">2 osoby</option>
+                <option value="3" data-i18n="form.pax3">3 osoby</option>
+                <option value="4" selected data-i18n="form.pax4">4 osoby</option>
+                <option value="5" data-i18n="form.pax5">5 osôb</option>
+                <option value="6" data-i18n="form.pax6">6 osôb</option>
+                <option value="7" data-i18n="form.pax7">7 osôb</option>
+                <option value="8" data-i18n="form.pax8">8 osôb (plná kapacita)</option>
               </select>
             </div>
           </div>
@@ -901,30 +902,46 @@
             <div class="field">
               <label for="fServiceKind" data-i18n="form.type">Príležitosť / typ služby</label>
               <select id="fServiceKind" name="serviceKind">
-                <option value="airport">Letiskový transfer</option>
-                <option value="wedding_event">Svadba / rodinná oslava</option>
-                <option value="corporate_vip">Firemná / VIP preprava</option>
-                <option value="tatras_trip">Výlet / Vysoké Tatry / lyžovačka</option>
+                <option value="airport" data-i18n="form.kindAirport">Letiskový transfer</option>
+                <option value="wedding_event" data-i18n="form.kindEvent">Svadba / rodinná oslava</option>
+                <option value="corporate_vip" data-i18n="form.kindCorporate">Firemná / VIP preprava</option>
+                <option value="tatras_trip" data-i18n="form.kindTrip">Výlet / Vysoké Tatry / lyžovačka</option>
               </select>
             </div>
-            <div class="field" id="dynamicExtraField">
-              <label for="fFlight" id="dynamicExtraLabel">Číslo letu (nepovinné)</label>
-              <input type="text" id="fFlight" placeholder="Napr. FR 4128 / OS 742" />
+            <div class="field">
+              <label for="fBags" data-i18n="form.bags">Počet veľkých kufrov (odhad)</label>
+              <select id="fBags" name="bags">
+                <option value="unknown" selected data-i18n="form.bagsUnknown">Zatiaľ neviem</option>
+                <option value="0" data-i18n="form.bags0">0 veľkých kufrov</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+              </select>
             </div>
+          </div>
+
+          <div class="field" id="dynamicExtraField">
+            <label for="fFlight" id="dynamicExtraLabel">Číslo letu (nepovinné)</label>
+            <input type="text" id="fFlight" placeholder="Napr. FR 4128 / OS 742" />
           </div>
 
           <label class="checkbox-row" for="fChildSeat">
             <input type="checkbox" id="fChildSeat" />
-            <span data-i18n="form.childSeat">Potrebujeme pripraviť detskú autosedačku ISOFIX</span>
+            <span data-i18n="form.childSeat">Potrebujeme detskú sedačku; prosím potvrďte dostupnosť</span>
           </label>
 
           <div class="field">
-            <label for="fNote" data-i18n="form.note">Doplňujúce informácie (spiatočný odvoz, batožina, harmonogram svadby…)</label>
+            <label for="fNote" data-i18n="form.note">Športová batožina, kočík, spiatočný odvoz alebo harmonogram…</label>
             <textarea id="fNote" name="note" rows="3" placeholder="Napr. spiatočný transfer, 6 veľkých kufrov, nočný rozvoz hostí…"></textarea>
           </div>
 
           <button type="submit" class="btn btn-gold btn-block" id="submitBookingBtn" data-i18n="form.submit">
-            Pripraviť dopyt (Cena dohodou)
+            Pripraviť dopyt · Cena dohodou
           </button>
 
           <div class="booking-output" id="bookingOutput" hidden role="region" aria-live="polite"></div>
@@ -947,19 +964,19 @@
           </details>
           <details class="faq-item">
             <summary data-i18n="faq.q2">Koľko osôb a batožiny odvezie čierny Hyundai Staria?</summary>
-            <p data-i18n="faq.a2">Vozidlo má konfiguráciu 8 + 1 (8 pasažierov + vodič). Aj pri plnom obsadení 8 osobami pojme batožinový priestor štandardné cestovné kufre na letisko. Pri menšom počte osôb bez problémov odvezieme aj lyže, snowboardy či detské kočíky.</p>
+            <p data-i18n="faq.a2">Vozidlo má konfiguráciu 8 + 1 (8 pasažierov + vodič). Priestor na batožinu závisí od počtu cestujúcich a rozmerov kufrov. Lyže, kočík alebo nadrozmernú výbavu uveďte v dopyte, aby sa dala vhodne naplánovať.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq.q3">Čo sa stane, ak má naše lietadlo pri návrate meškanie?</summary>
-            <p data-i18n="faq.a3">Pri objednávke stačí uviesť číslo letu. Prílet sledujeme online a čas príchodu vodiča na letisko prispôsobíme skutočnému pristátiu lietadla.</p>
+            <p data-i18n="faq.a3">Uveďte číslo letu a pošlite aktuálny čas príletu, ak sa zmení. Čas vyzdvihnutia si následne potvrďte s dopravcom.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq.q4">Ako prebieha odvoz na svadbe alebo rodinnej oslave?</summary>
             <p data-i18n="faq.a4">Čierny Hyundai Staria pristavíme na dohodnuté časy (obrad, fotenie, presun hostí) alebo zostáva k dispozícii ako nočný svadobný rozvoz, ktorý bezpečne rozvezie hostí po Kežmarku a okolí. Cena za svadobný režim je vždy vopred dohodou.</p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q5">Viete vystaviť faktúru pre firmu a pripraviť detskú autosedačku?</summary>
-            <p data-i18n="faq.a5">Áno, pre firmy vystavujeme riadny účtovný doklad a detskú autosedačku s uchytením ISOFIX pripravíme na požiadanie.</p>
+            <summary data-i18n="faq.q5">Viete pripraviť firemný doklad alebo detskú sedačku?</summary>
+            <p data-i18n="faq.a5">Požiadavku na firemný doklad alebo detskú sedačku uveďte v dopyte. Formu dokladu a dostupnosť sedačky potvrdíme pred rezerváciou.</p>
           </details>
         </div>
       </div>
@@ -969,7 +986,7 @@
   <!-- Lightbox Dialog -->
   <dialog class="lightbox-dialog" id="lightboxDialog" aria-label="Náhľad fotografie vozidla">
     <div class="lightbox-head">
-      <strong id="lightboxCaption">Hyundai Staria Obsidian Black · 8+1</strong>
+      <strong id="lightboxCaption">Hyundai Staria · čierna metalíza · 8+1</strong>
       <button type="button" class="btn btn-sm btn-ghost" id="lightboxCloseBtn">Zavrieť ✕</button>
     </div>
     <img alt="" class="lightbox-img" id="lightboxImg" />
@@ -994,7 +1011,7 @@
           </span>
           <span class="brand-text">
             <strong>STARIA KEŽMAROK</strong>
-            <small>Hyundai Staria Obsidian Black · 8+1 · Cena dohodou</small>
+            <small data-i18n="brand.footerLine">Hyundai Staria čierna metalíza · 8+1 · Cena dohodou</small>
           </span>
         </div>
         <p class="footer-desc" data-i18n="footer.copy">
@@ -1008,30 +1025,30 @@
         <a href="#vozidlo" data-i18n="nav.vehicle">Hyundai Staria</a>
         <a href="#trasy" data-i18n="nav.routes">Trasy</a>
         <a href="#planovac" data-i18n="nav.planner">Plánovač odchodu</a>
-        <a href="blog/">Blog & tipy na cesty</a>
+        <a href="blog/" data-i18n="footer.services.blog">Blog & tipy na cesty</a>
       </div>
 
       <div class="footer-col">
-        <strong>Služby &amp; stránky</strong>
-        <a href="sluzby/letiskove-transfery/">Letiskové transfery</a>
-        <a href="sluzby/svadby-oslavy/">Svadby &amp; oslavy</a>
-        <a href="sluzby/firemna-preprava/">Firemná preprava</a>
-        <a href="sluzby/vylety-tatry/">Výlety &amp; Tatry</a>
-        <a href="vozidlo/">Hyundai Staria 8+1</a>
-        <a href="blog/">Blog &amp; tipy na cesty</a>
+        <strong data-i18n="footer.servicesTitle">Služby &amp; stránky</strong>
+        <a href="sluzby/letiskove-transfery/" data-i18n="footer.services.airports">Letiskové transfery</a>
+        <a href="sluzby/svadby-oslavy/" data-i18n="footer.services.events">Svadby &amp; oslavy</a>
+        <a href="sluzby/firemna-preprava/" data-i18n="footer.services.corporate">Firemná preprava</a>
+        <a href="sluzby/vylety-tatry/" data-i18n="footer.services.tatras">Výlety &amp; Tatry</a>
+        <a href="vozidlo/" data-i18n="footer.services.vehicle">Hyundai Staria 8+1</a>
+        <a href="blog/" data-i18n="footer.services.blog">Blog &amp; tipy na cesty</a>
       </div>
 
       <div class="footer-col">
         <strong data-i18n="footer.airportsTitle">Obsluhované destinácie</strong>
-        <span>Poprad-Tatry (TAT) · Košice (KSC)</span>
-        <span>Krakov Balice (KRK) · Budapešť (BUD)</span>
-        <span>Viedeň Schwechat (VIE) · Bratislava (BTS)</span>
-        <span>Kežmarok · Vysoké Tatry · Pieniny · Zakopane</span>
+        <span data-i18n="footer.airportPoprad">Poprad-Tatry (TAT) · Košice (KSC)</span>
+        <span data-i18n="footer.airportKrakow">Krakov Balice (KRK) · Budapešť (BUD)</span>
+        <span data-i18n="footer.airportVienna">Viedeň Schwechat (VIE) · Bratislava (BTS)</span>
+        <span data-i18n="footer.region">Kežmarok · Vysoké Tatry · Pieniny · Zakopane</span>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <span>© <span id="yearSpan">2026</span> STARIA KEŽMAROK · Preprava osôb 8+1 · Ceny dohodou</span>
+      <span>© <span id="yearSpan">2026</span> <span data-i18n="footer.legalSuffix">STARIA KEŽMAROK · Preprava osôb 8+1 · Ceny dohodou</span></span>
       <span class="muted" data-i18n="footer.base">Základňa: Kežmarok, Prešovský kraj, Slovensko</span>
     </div>
   </footer>

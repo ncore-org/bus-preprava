@@ -22,9 +22,12 @@ bus-preprava/
 │   ├── services/logger.ts        # Štruktúrovaná JSON telemetria s korelačným X-Request-Id
 │   ├── store/inquiry.store.ts    # Perzistentné JSONL úložisko prijatých dopytov
 │   └── __tests__/dispatch.test.ts# Jednotkové testy doménovej logiky a validácie
-├── index.html                    # Hlavná stránka (Hero konzola, Lightbox galéria, 8+1 konfigurátor, plánovač odchodu)
-├── styles.css                    # Luxusný dizajn systém (Obsidian Black & Champagne Gold, WCAG kontrast)
-├── app.js                        # Progresívny klient (REST API + statický fallback, SK/EN preklad, Toast, Lightbox)
+├── index.html                    # Hlavná stránka, interaktívny plán obsadenia, plánovač a dopyt
+├── styles.css                    # Základné štýly komponentov
+├── theme.css                     # Svetlý horský/editoriálny vizuál s tmavým dispečerským panelom
+├── motion.css                    # Rešpektuje nastavenie zníženého pohybu
+├── motion.js                     # Jemné odhalenie sekcií, trasa a interakcie
+├── app.js                        # SK/EN preklad, plánovače, dopyt a voliteľné REST API
 ├── assets/                       # Optimalizované WebP fotomoduly čierneho Hyundai Staria
 ├── blog/                         # Podadresár s odborným magazínom a SEO článkami
 │   ├── index.html
@@ -33,8 +36,7 @@ bus-preprava/
 │   ├── skupinova-preprava-8-plus-1-vyhody-hyundai-staria.html
 │   └── vylety-z-kezmarku-vysoke-tatry-pieniny-zakopane.html
 ├── manifest.webmanifest          # PWA manifest
-├── robots.txt                    # SEO pravidlá + odkaz na vygenerovaný sitemap
-└── robots.txt                    # Pravidlá pre vyhľadávače
+└── robots.txt                    # SEO pravidlá + odkaz na vygenerovaný sitemap
 ```
 
 ## Lokálne spustenie (Full-Stack Node 22 / Docker)
