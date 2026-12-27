@@ -1,0 +1,17 @@
+{
+  "name": "STARIA KEŽMAROK — Preprava osôb 8+1",
+  "short_name": "Staria 8+1",
+  "description": "Prémiová súkromná preprava osôb z Kežmarku a Vysokých Tatier v čiernom Hyundai Staria (8+1). Letiská, svadby, oslavy, firemné jazdy. Cena dohodou.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07080b",
+  "theme_color": "#07080b",
+  "lang": "sk",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
