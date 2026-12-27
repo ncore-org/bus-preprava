@@ -33,7 +33,7 @@ bus-preprava/
 │   ├── skupinova-preprava-8-plus-1-vyhody-hyundai-staria.html
 │   └── vylety-z-kezmarku-vysoke-tatry-pieniny-zakopane.html
 ├── manifest.webmanifest          # PWA manifest
-├── sitemap.xml                   # XML mapa stránok vrátane /blog/
+├── robots.txt                    # SEO pravidlá + odkaz na vygenerovaný sitemap
 └── robots.txt                    # Pravidlá pre vyhľadávače
 ```
 
