@@ -1,0 +1,18 @@
+services:
+  staria-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: staria-kezmarok-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/app/data
+    volumes:
+      - staria_data:/app/data
+
+volumes:
+  staria_data:

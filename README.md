@@ -1,15 +1,49 @@
-# Preprava Kežmarok — Hyundai Staria (8+1)
+# STARIA KEŽMAROK — Enterprise Full-Stack Web & Preprava Osôb (Hyundai Staria 8+1)
 
-Reprezentatívna webová stránka pre súkromnú prepravu osôb z Kežmarku a okolia (letiskové transfery, svadby, oslavy, firemné jazdy a výlety do Tatier) s vozidlom **Hyundai Staria** v čiernej farbe (8+1 miest na sedenie).
+Kompletná enterprise full-stack webová aplikácia pre súkromnú prepravu osôb z Kežmarku a Vysokých Tatier vozidlom **Hyundai Staria** v čiernej metalíze (**8 + 1 miest na sedenie**). Všetky cenové kalkulácie sú nastavené individuálne **Dohodou**.
 
-## Živý náhľad (GitHub Pages)
-https://ncore-org.github.io/bus-preprava/
+## Živé nasadenie
+- **Okamžitý živý web (OpenBot Hosting):** https://staria-kezmarok-preprava-osob-premiova-sukromna-9zrfp9k2jc.openbot.site
+- **GitHub Pages adresa:** https://ncore-org.github.io/bus-preprava/ *(vyžaduje jednorazové zapnutie v Settings → Pages)*
 
-## Konfigurácia
-Kontaktné údaje (telefón, e-mail, WhatsApp, orientačné sadzby) sa upravujú centrálne v súbore `app.js` v objekte `SITE_CONFIG`.
-
-## Lokálne spustenie
-Stačí otvoriť `index.html` v prehliadači alebo použiť ľubovoľný statický server:
-```bash
-python3 -m http.server 8000
+## Architektúra repozitára (Enterprise Full-Stack)
+```text
+bus-preprava/
+├── .github/workflows/pages.yml   # CI testy (Node 22) + nasadenie na GitHub Pages
+├── Dockerfile                    # Produkčný Node 22 Alpine kontajner s HEALTHCHECK
+├── docker-compose.yml            # Jednoduché produkčné spustenie s perzistentným úložiskom
+├── package.json                  # Full-stack skripty (start, dev, test, typecheck)
+├── tsconfig.json                 # Striktná TypeScript konfigurácia (strict, exactOptionalPropertyTypes)
+├── server/                       # Full-stack TypeScript REST API + statický server
+│   ├── index.ts                  # HTTP server (/api/health, /api/routes, /api/departure-plan, /api/inquiries, /api/blog)
+│   ├── domain/catalog.ts         # Doménový katalóg trás, vozidla (8+1) a článkov (ceny: Dohodou)
+│   ├── schemas/inquiry.schema.ts # Diskriminované únie a hraničná validácia dopytov
+│   ├── services/dispatch.service.ts # Výpočet času odchodu z Kežmarku na letiská + tvorba dopytového lístka
+│   ├── services/logger.ts        # Štruktúrovaná JSON telemetria s korelačným X-Request-Id
+│   ├── store/inquiry.store.ts    # Perzistentné JSONL úložisko prijatých dopytov
+│   └── __tests__/dispatch.test.ts# Jednotkové testy doménovej logiky a validácie
+├── index.html                    # Hlavná stránka (Hero konzola, Lightbox galéria, 8+1 konfigurátor, plánovač odchodu)
+├── styles.css                    # Luxusný dizajn systém (Obsidian Black & Champagne Gold, WCAG kontrast)
+├── app.js                        # Progresívny klient (REST API + statický fallback, SK/EN preklad, Toast, Lightbox)
+├── assets/                       # Optimalizované WebP fotomoduly čierneho Hyundai Staria
+├── blog/                         # Podadresár s odborným magazínom a SEO článkami
+│   ├── index.html
+│   ├── letiskovy-transfer-kezmarok-krakov-vieden-kosice.html
+│   ├── svadobny-rozvoz-hosti-kezmarok-tatry.html
+│   ├── skupinova-preprava-8-plus-1-vyhody-hyundai-staria.html
+│   └── vylety-z-kezmarku-vysoke-tatry-pieniny-zakopane.html
+├── manifest.webmanifest          # PWA manifest
+├── sitemap.xml                   # XML mapa stránok vrátane /blog/
+└── robots.txt                    # Pravidlá pre vyhľadávače
 ```
+
+## Lokálne spustenie (Full-Stack Node 22 / Docker)
+```bash
+npm test
+npm start
+# alebo
+docker compose up --build -d
+```
+
+## Konfigurácia kontaktov
+Telefónne číslo, WhatsApp a e-mail sa menia centrálne v `app.js` v objekte `SITE_CONFIG`.

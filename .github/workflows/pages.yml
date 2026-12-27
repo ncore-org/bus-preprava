@@ -1,4 +1,4 @@
-name: Deploy GitHub Pages
+name: Enterprise CI & GitHub Pages Deploy
 
 on:
   push:
@@ -15,20 +15,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test-and-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run full-stack domain & API unit tests
+        run: npm test
+
+      - name: Prepare clean static Pages bundle
+        run: |
+          mkdir -p _site
+          cp index.html styles.css app.js favicon.svg manifest.webmanifest robots.txt sitemap.xml .nojekyll _site/
+          cp -r assets blog _site/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
   deploy:
+    needs: test-and-bundle
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

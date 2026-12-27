@@ -1,0 +1,20 @@
+{
+  "name": "staria-kezmarok-enterprise",
+  "version": "2.0.0",
+  "description": "Enterprise full-stack web application for STARIA KEŽMAROK — private 8+1 Hyundai Staria passenger transport (airports, weddings, celebrations, corporate)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types server/index.ts",
+    "dev": "node --watch --experimental-strip-types server/index.ts",
+    "test": "node --test --experimental-strip-types server/__tests__/dispatch.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
